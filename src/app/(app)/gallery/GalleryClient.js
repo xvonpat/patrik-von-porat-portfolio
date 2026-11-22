@@ -883,7 +883,7 @@ export default function GalleryClient({
           >
             {filteredPhotos.map((photo, index) => (
               <div
-                key={photo.id || photo.filename}
+                key={photo.src || `${photo.albumSlug || photo.categorySlug || 'gallery'}-${photo.id || photo.filename}`}
                 onClick={() => setActiveLoupeIndex(index)}
                 className="group relative rounded-xl overflow-hidden bg-obsidian-950/70 border border-white/[0.08] hover:border-accent-purple/50 shadow-lg hover:shadow-[0_0_30px_rgba(139,92,246,0.18)] transition-all duration-300 cursor-pointer flex flex-col"
               >
@@ -1109,7 +1109,7 @@ export default function GalleryClient({
                 const isActive = tIdx === activeLoupeIndex;
                 return (
                   <button
-                    key={thumbPhoto.id || thumbPhoto.filename}
+                    key={thumbPhoto.src || `${thumbPhoto.albumSlug || thumbPhoto.categorySlug || 'gallery'}-${thumbPhoto.id || thumbPhoto.filename}`}
                     data-index={tIdx}
                     onClick={() => {
                       setIsImageLoaded(false);

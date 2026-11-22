@@ -114,9 +114,13 @@ export const Posts: CollectionConfig = {
     beforeValidate: [
       ({ data, originalDoc }: any) => {
         if (data) {
-          // 1. Slug auto-generation from title if empty
-          if (data.title && (!data.slug || typeof data.slug !== 'string' || data.slug.trim() === '')) {
-            data.slug = data.title
+          // 1. Slug auto-generation from title if empty, and normalization if provided with spaces/special chars
+          const rawSlugSource =
+            data.slug && typeof data.slug === 'string' && data.slug.trim() !== ''
+              ? data.slug
+              : data.title;
+          if (rawSlugSource && typeof rawSlugSource === 'string') {
+            data.slug = rawSlugSource
               .toLowerCase()
               .replace(/[^a-z0-9\s-]/g, '') // remove special characters except spaces/hyphens
               .trim()

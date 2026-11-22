@@ -245,9 +245,34 @@ function getPostFeaturedImage(post) {
   return null;
 }
 
+function decodeSlugParam(rawSlug) {
+  if (!rawSlug || typeof rawSlug !== 'string') return '';
+  try {
+    return decodeURIComponent(rawSlug);
+  } catch {
+    return rawSlug;
+  }
+}
+
+function buildSlugMatchCondition(rawSlug) {
+  const decoded = decodeSlugParam(rawSlug);
+  const normalized = decoded
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
+  const candidates = Array.from(new Set([decoded, rawSlug, normalized].filter(Boolean)));
+  if (candidates.length === 1) {
+    return { slug: { equals: candidates[0] } };
+  }
+  return { slug: { in: candidates } };
+}
+
 // Dynamic metadata generator for search engines and dynamic canonical links
 export async function generateMetadata({ params }) {
-  const { slug } = await params;
+  const { slug: rawSlug } = await params;
+  const slugCondition = buildSlugMatchCondition(rawSlug);
   const payload = await getPayload({ config: configPromise });
 
   let isDraftMode = false;
@@ -259,10 +284,10 @@ export async function generateMetadata({ params }) {
   }
 
   const whereCondition = isDraftMode
-    ? { slug: { equals: slug } }
+    ? slugCondition
     : {
         and: [
-          { slug: { equals: slug } },
+          slugCondition,
           { status: { equals: 'published' } },
         ],
       };
@@ -327,7 +352,8 @@ export async function generateMetadata({ params }) {
 
 // Single Article Server Component
 export default async function BlogPostPage({ params }) {
-  const { slug } = await params;
+  const { slug: rawSlug } = await params;
+  const slugCondition = buildSlugMatchCondition(rawSlug);
   
   const payload = await getPayload({ config: configPromise });
 
@@ -340,10 +366,10 @@ export default async function BlogPostPage({ params }) {
   }
 
   const whereCondition = isDraftMode
-    ? { slug: { equals: slug } }
+    ? slugCondition
     : {
         and: [
-          { slug: { equals: slug } },
+          slugCondition,
           { status: { equals: 'published' } },
         ],
       };

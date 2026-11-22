@@ -48,6 +48,7 @@ import * as migration_20261112_204500_add_weathering_blood_leatherface_image fro
 import * as migration_20261115_012500_add_eyes_teeth_leatherface_image from './20261115_012500_add_eyes_teeth_leatherface_image';
 import * as migration_20261116_120000_add_ferrofluid_pickup from './20261116_120000_add_ferrofluid_pickup';
 import * as migration_20261117_120000_add_obsidian_shard from './20261117_120000_add_obsidian_shard';
+import * as migration_20261122_222000_add_diorama_and_closeup_leatherface_images from './20261122_222000_add_diorama_and_closeup_leatherface_images';
 
 export const migrations = [
   {
@@ -299,5 +300,10 @@ export const migrations = [
     up: migration_20261117_120000_add_obsidian_shard.up,
     down: migration_20261117_120000_add_obsidian_shard.down,
     name: '20261117_120000_add_obsidian_shard',
+  },
+  {
+    up: migration_20261122_222000_add_diorama_and_closeup_leatherface_images.up,
+    down: migration_20261122_222000_add_diorama_and_closeup_leatherface_images.down,
+    name: '20261122_222000_add_diorama_and_closeup_leatherface_images',
   },
 ];
