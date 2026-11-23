@@ -3,13 +3,13 @@ import ArtClient from './ArtClient';
 
 export const metadata = {
   title: "Art | Patrik von Porat",
-  description: "Graphite and charcoal studies, synthetic-skin tattoo practice and hand-painted resin miniatures. A curated look at the visual practice of Patrik von Porat.",
+  description: "Hand-painted resin figures, dioramas and miniatures, alongside graphite and charcoal studies and synthetic-skin tattoo practice by Patrik von Porat.",
   alternates: {
     canonical: '/art',
   },
   openGraph: {
     title: "Art | Patrik von Porat",
-    description: "Graphite and charcoal studies, synthetic-skin tattoo practice and hand-painted resin miniatures. A curated look at the visual practice of Patrik von Porat.",
+    description: "Hand-painted resin figures, dioramas and miniatures, alongside graphite and charcoal studies and synthetic-skin tattoo practice by Patrik von Porat.",
     url: 'https://vonporat.com/art',
     images: [
       {
