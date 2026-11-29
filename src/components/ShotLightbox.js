@@ -4,12 +4,10 @@ import React, { createContext, useCallback, useContext, useState } from 'react';
 import Image from 'next/image';
 import LightboxGallery from '@/components/LightboxGallery';
 
-const IMG = '/images/projects/home-control-panel';
-
 const ShotContext = createContext(null);
 
 /* Holds every screenshot on the page so the lightbox can browse between them. */
-export function ShotLightbox({ shots, children }) {
+export function ShotLightbox({ shots, imagePath, category, children }) {
   const [isOpen, setIsOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -23,15 +21,15 @@ export function ShotLightbox({ shots, children }) {
   const close = useCallback(() => setIsOpen(false), []);
 
   const images = shots.map((shot) => ({
-    src: `${IMG}/${shot.src}`,
+    src: `${imagePath}/${shot.src}`,
     title: shot.title,
     alt: shot.alt,
     caption: shot.caption,
-    category: 'Home Control Panel',
+    category,
   }));
 
   return (
-    <ShotContext.Provider value={{ shots, open }}>
+    <ShotContext.Provider value={{ shots, imagePath, open }}>
       {children}
       <LightboxGallery
         isOpen={isOpen}
@@ -46,7 +44,7 @@ export function ShotLightbox({ shots, children }) {
 
 /* A screenshot with its caption. Clicking it opens the lightbox. */
 export function Shot({ src, priority = false, sizes, className = '' }) {
-  const { shots, open } = useContext(ShotContext);
+  const { shots, imagePath, open } = useContext(ShotContext);
   const shot = shots.find((s) => s.src === src);
   const { phone = false, alt, caption, width, height } = shot;
 
@@ -59,7 +57,7 @@ export function Shot({ src, priority = false, sizes, className = '' }) {
         className={`group block w-full overflow-hidden cursor-zoom-in border border-white/[0.08] bg-obsidian-950/80 shadow-[0_12px_40px_rgba(0,0,0,0.45)] transition-colors hover:border-accent-purple/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-purple focus-visible:ring-offset-4 focus-visible:ring-offset-obsidian-950 ${phone ? 'rounded-[1.75rem]' : 'rounded-xl md:rounded-2xl'}`}
       >
         <Image
-          src={`${IMG}/${src}`}
+          src={`${imagePath}/${src}`}
           alt={alt}
           width={width || (phone ? 1170 : 2880)}
           height={height || (phone ? 2532 : 1800)}

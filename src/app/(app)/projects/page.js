@@ -117,6 +117,16 @@ export default function Projects() {
       link: '/gallery?category=3d-house',
       ctaText: 'View Gallery',
     },
+    {
+      title: 'StatLab',
+      category: 'Statistics · Interactive Learning',
+      description: 'How much does one late delivery change the average? Five interactive labs let you make a prediction, change the data and see what happens.',
+      image: '/images/projects/statlab/05-normal-compare.webp',
+      imageAlt: 'Two bell curves on the same axes showing how a wider spread changes the share of fills within tolerance',
+      accent: 'cyan',
+      link: '/projects/statlab',
+      ctaText: 'View Case Study',
+    },
     ...[supportingProjects.homeControlPanel, supportingProjects.dmaicCompanion].map((project) => ({
       ...project,
       description: project.intro,

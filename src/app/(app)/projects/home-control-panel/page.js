@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import CtaButton from '@/components/CtaButton';
-import { ShotLightbox, Shot } from './ShotLightbox';
+import { ShotLightbox, Shot } from '@/components/ShotLightbox';
 
 const IMG = '/images/projects/home-control-panel';
 
@@ -200,7 +200,7 @@ const signalChain = ['My panel', 'Home Assistant', 'Integration', 'Device or clo
 
 export default function HomeControlPanelPage() {
   return (
-    <ShotLightbox shots={shots}>
+    <ShotLightbox shots={shots} imagePath="/images/projects/home-control-panel" category="Home Control Panel">
     <div className="max-w-5xl xl:max-w-6xl 2xl:max-w-[1240px] mx-auto px-6 lg:px-8 py-8 md:py-14 flex flex-col gap-20 md:gap-28 relative z-10">
 
       {/* Hero */}
