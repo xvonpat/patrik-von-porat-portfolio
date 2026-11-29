@@ -36,8 +36,8 @@ export default function Music() {
       description: 'A cinematic power metal project built around melodic guitar work, orchestration, dark-fantasy storytelling and songs designed to feel part of a larger world.',
       role: 'Founder · Songwriter · Guitars · Bass · Keyboards · Programming · Arrangement',
       currentState: 'Released music available now, with a full-length album in development.',
-      image: '/images/music/qa-v3-full.webp',
-      imageAlt: 'Realmforged cinematic power metal artwork and metallic emblem',
+      image: '/images/projects/proof/realmforged-showcase1.webp',
+      imageAlt: 'Preview of the official Realmforged website',
       primaryAction: {
         label: 'Listen to Realmforged',
         url: 'https://open.spotify.com/artist/1w5nRV4hbOrPFuYRYuvgnB'
@@ -57,8 +57,8 @@ export default function Music() {
       description: 'A developing dark extreme metal project shaped by frostbitten melody, aggressive guitar work, dense orchestration and ritual atmosphere.',
       role: 'Concept · Guitars · Co-composition · Arrangement',
       currentState: "Debut material is in development, with the project's first musical and visual fragments beginning to emerge.",
-      image: '/images/music/qa-ashwrithe.webp',
-      imageAlt: 'Ashwrithe dark extreme metal atmospheric emblem and visual identity',
+      image: '/images/projects/proof/proof-ashwrithe-showcase.webp',
+      imageAlt: 'Preview of the official Ashwrithe website',
       primaryAction: {
         label: 'Enter Ashwrithe',
         url: 'https://ashwrithe.com'

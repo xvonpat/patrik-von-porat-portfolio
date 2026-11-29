@@ -48,7 +48,7 @@ export function ShotLightbox({ shots, children }) {
 export function Shot({ src, priority = false, sizes, className = '' }) {
   const { shots, open } = useContext(ShotContext);
   const shot = shots.find((s) => s.src === src);
-  const { phone = false, alt, caption } = shot;
+  const { phone = false, alt, caption, width, height } = shot;
 
   return (
     <figure className={`flex flex-col gap-3 min-w-0 ${phone ? 'w-full max-w-[280px] mx-auto' : 'w-full'} ${className}`}>
@@ -61,8 +61,8 @@ export function Shot({ src, priority = false, sizes, className = '' }) {
         <Image
           src={`${IMG}/${src}`}
           alt={alt}
-          width={phone ? 1170 : 2880}
-          height={phone ? 2532 : 1800}
+          width={width || (phone ? 1170 : 2880)}
+          height={height || (phone ? 2532 : 1800)}
           priority={priority}
           sizes={sizes || (phone ? '280px' : '(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1200px')}
           className="w-full h-auto block"

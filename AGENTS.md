@@ -201,7 +201,7 @@ Copy should be:
 - Personal, calm, confident, specific, and proof-led
 - Concise enough to scan
 - Grounded in real work and verified facts
-- Free of em and en dashes used as punctuation (rephrase with commas, colons, full stops or parentheses)
+- Free of em and en dashes used as punctuation (rephrase with commas, colons, full stops or parentheses). CMS gallery titles are exempt
 
 Preserve official names: **Patrik von Porat**, **vonporat.com**, **Realmforged**, **Ashwrithe**.
 

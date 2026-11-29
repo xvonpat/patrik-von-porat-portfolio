@@ -158,7 +158,7 @@ Visual verification is risk-based (see `AGENTS.md`):
 - Personal, calm, confident, and specific voice without inflated superlatives.
 - Brand boundaries respected (no Ashwrithe ritual lore on general personal pages).
 - Official project names spelled accurately (`vonporat.com`, `Realmforged`, `Ashwrithe`).
-- No em dashes or spaced en dashes used as punctuation in copy, alt text or metadata.
+- No em dashes or spaced en dashes used as punctuation in copy, alt text or metadata. CMS gallery titles are exempt.
 - Meta descriptions are 120–160 characters and match the page.
 
 ## Page-specific quality criteria

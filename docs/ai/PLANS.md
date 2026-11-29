@@ -40,7 +40,7 @@ This document defines when and how to create an execution plan for significant w
 | Task | Scope & Objectives | Status |
 | --- | --- | --- |
 | **Global Consistency Audit** | • ~~Footer tagline~~: done 2026-10-20 (`Guitarist · Visual Artist · Systems-Minded Creator`).<br>• ~~Link audit~~: done 2026-10-22 (all internal/external links and images OK).<br>• **Navigation Consistency**: Verify desktop and mobile navigation across all routes.<br>• **Typography Audit**: Verify heading scales, line heights, and container widths across all pages. | In progress |
-| **CMS content cleanup** (Patrik) | • Replace dashes in 9 blog posts and 29 gallery titles.<br>• Change body H1 headings to H2 in three posts (Eddie printing, Eddie the Trooper, Growing Tobacco). | Pending |
+| **CMS content cleanup** (Patrik) | • Replace dashes in 9 blog posts. Gallery titles are exempt (dashes approved by Patrik, see D-035).<br>• Change body H1 headings to H2 in three posts (Eddie printing, Eddie the Trooper, Growing Tobacco). | Pending |
 | **Final SEO & Accessibility Audit** | • Comprehensive check of semantic landmarks, ARIA labels, focus states, keyboard navigation, Open Graph tags, canonicals, sitemap, and robots directives. | Pending |
 | **Final Performance & Mobile QA** | • Mobile audits on image assets, layout shifts (CLS < 0.1), CSS backdrop-filters, and page load times. | Pending |
 | **Final Production Verification** | • Final live production verification on `vonporat.com` after all pending items are resolved. | Pending |

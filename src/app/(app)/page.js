@@ -156,7 +156,7 @@ export default async function Home() {
       title: 'Home Control Panel',
       category: 'SMART HOME · INTERFACE DESIGN',
       description: 'A personal Home Assistant interface for the whole house, organised by room: a quick overview first, deeper controls when I need them. In daily use on phone and desktop.',
-      image: '/images/projects/home-control-panel/overview-desktop.webp',
+      image: '/images/projects/home-control-panel/overview-desktop-v070.webp',
       imageAlt: 'Desktop control panel with illuminated room tiles, weather, agenda, air quality, coffee and energy cards',
       link: '/projects/home-control-panel',
       ctaText: 'Explore Home Control Panel',

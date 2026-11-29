@@ -513,7 +513,7 @@ Contact became a short personal note: reasons to write, a direct-line panel (ema
 
 **Decision date:** 2026-10-22
 
-Public copy, alt text and metadata no longer use em dashes or spaced en dashes as punctuation; Patrik reads them as a sign of AI-written text. All repository copy was rewritten (2026-10-20). Dashes in CMS content (blog posts, gallery titles) are cleaned up by Patrik in Payload.
+Public copy, alt text and metadata no longer use em dashes or spaced en dashes as punctuation; Patrik reads them as a sign of AI-written text. All repository copy was rewritten (2026-10-20). Dashes in CMS blog posts are cleaned up by Patrik in Payload. Gallery titles are exempt: Patrik approved dashes there.
 
 The planned "Generative Visuals" section of `/art` was dropped: AI-generated imagery is not shown on the site, so the visual practice reads as hand-made work.
 

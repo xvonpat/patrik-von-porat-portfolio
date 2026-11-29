@@ -3,16 +3,17 @@ import Link from 'next/link';
 import Image from 'next/image';
 import GlassCard from '@/components/GlassCard';
 import CtaButton from '@/components/CtaButton';
+import SelectedWorkCarousel from '@/components/SelectedWorkCarousel';
 
 export const metadata = {
   title: "Selected Work | Patrik von Porat",
-  description: "Selected music projects, visual practices and digital systems shaped through the same underlying process: observe, structure, create and refine.",
+  description: "Selected projects by Patrik von Porat, including practical software, home automation and 3D modelling.",
   alternates: {
     canonical: '/projects',
   },
   openGraph: {
     title: "Selected Work | Patrik von Porat",
-    description: "Selected music projects, visual practices and digital systems shaped through the same underlying process: observe, structure, create and refine.",
+    description: "Selected projects by Patrik von Porat, including practical software, home automation and 3D modelling.",
     url: 'https://vonporat.com/projects',
     images: [
       {
@@ -26,55 +27,8 @@ export const metadata = {
 };
 
 export default function Projects() {
-  const featuredProjects = [
-    {
-      id: 'realmforged',
-      title: 'Realmforged',
-      category: 'MUSIC · WORLDBUILDING · DIGITAL EXPERIENCE',
-      status: 'ACTIVE',
-      statusType: 'active',
-      intro: 'A cinematic power metal project developed across music, dark-fantasy storytelling, visual direction, release design and a dedicated digital home.',
-      role: 'Founder · Songwriting · Guitars · Bass · Keyboards · Programming · Visual Direction · Project Development',
-      builtAcross: [
-        'Music and orchestration',
-        'Dark-fantasy storytelling',
-        'Visual identity and release design',
-        'Website and press experience'
-      ],
-      evidence: 'Released music, an evolving album project and a dedicated digital ecosystem for listeners, collaborators and press.',
-      cta: 'Explore Realmforged',
-      link: 'https://realmforgedofficial.com',
-      image: '/images/projects/proof/realmforged-showcase1.webp',
-      imageAlt: 'Realmforged cinematic power metal project and digital hub showcase',
-      accent: 'purple',
-      isExternal: true
-    },
-    {
-      id: 'ashwrithe',
-      title: 'Ashwrithe',
-      category: 'MUSIC · ATMOSPHERE · VISUAL IDENTITY',
-      status: 'IN DEVELOPMENT',
-      statusType: 'development',
-      intro: 'An evolving dark extreme metal project built through sound, restraint, ritual atmosphere and a deliberately controlled visual identity.',
-      role: 'Concept · Guitars · Co-composition · Visual Direction · Worldbuilding · Digital Development',
-      builtAcross: [
-        'Music and arrangement',
-        'Ritual atmosphere and visual language',
-        'Project identity and worldbuilding',
-        'Website and launch content'
-      ],
-      evidence: 'A live visual identity and digital home supporting teaser content and debut material currently in development.',
-      cta: 'Enter Ashwrithe',
-      link: 'https://ashwrithe.com',
-      image: '/images/projects/proof/proof-ashwrithe-showcase.webp',
-      imageAlt: 'Ashwrithe dark extreme metal visual identity and digital experience',
-      accent: 'purple',
-      isExternal: true
-    }
-  ];
-
-  const supportingProjects = [
-    {
+  const supportingProjects = {
+    dmaicCompanion: {
       id: 'dmaic-companion',
       title: 'DMAIC Companion',
       category: 'WEB · IMPROVEMENT TOOLS',
@@ -102,7 +56,7 @@ export default function Projects() {
       accent: 'cyan',
       isExternal: false
     },
-    {
+    homeControlPanel: {
       id: 'home-control-panel',
       title: 'Home Control Panel',
       category: 'SMART HOME · INTERFACE DESIGN · AUTOMATION',
@@ -118,15 +72,15 @@ export default function Projects() {
         'CSS',
         'WebSocket API'
       ],
-      evidence: 'In daily use on my phone and computer, and the default view for everyone at home. Includes a dedicated hobby-room page, a live energy flow, an air-comfort indicator and a weekday coffee routine that respects Swedish holidays. Version 0.39, ten days after the first version.',
+      evidence: 'It is the default view for everyone at home, and I use it every day on my phone and computer. The panel includes room-by-room lighting controls, live energy flows and a tool to estimate whether a home battery would pay off.',
       cta: 'View Case Study',
       link: '/projects/home-control-panel',
-      image: '/images/projects/home-control-panel/overview-desktop.webp',
+      image: '/images/projects/home-control-panel/overview-desktop-v070.webp',
       imageAlt: 'Desktop control panel with illuminated room tiles, weather, agenda, air quality, coffee and energy cards',
       accent: 'cyan',
       isExternal: false
     },
-    {
+    vonPorat: {
       id: 'vonporat',
       title: 'vonporat.com',
       category: 'CREATIVE HUB · EDITORIAL SYSTEM · WEB',
@@ -149,31 +103,38 @@ export default function Projects() {
       imageAlt: 'vonporat.com personal creative hub platform interface preview',
       accent: 'cyan',
       isExternal: true
-    }
+    },
+  };
+
+  const featuredProjects = [
+    {
+      title: '3D House Model',
+      category: '3D Modelling',
+      description: 'I turned the floor plans of my home into a 3D model, including the exterior, the basement and the rooms on the main floor.',
+      image: '/images/projects/3d-house/drawing_and_model.webp',
+      imageAlt: 'Architectural floor plan aligned with the 3D model of the house',
+      accent: 'purple',
+      link: '/gallery?category=3d-house',
+      ctaText: 'View Gallery',
+    },
+    ...[supportingProjects.homeControlPanel, supportingProjects.dmaicCompanion].map((project) => ({
+      ...project,
+      description: project.intro,
+      ctaText: project.cta,
+    })),
   ];
 
-  const getStatusBadge = (status, type) => {
+  const getStatusBadge = (type) => {
     switch (type) {
       case 'live':
         return {
           dotClass: 'bg-emerald-400',
           textClass: 'text-emerald-400',
         };
-      case 'active':
-        return {
-          dotClass: 'bg-accent-purple',
-          textClass: 'text-accent-purple',
-        };
       case 'development':
         return {
           dotClass: 'bg-amber-400',
           textClass: 'text-amber-400',
-        };
-      case 'practice':
-      case 'ongoing':
-        return {
-          dotClass: 'bg-accent-cyan',
-          textClass: 'text-accent-cyan',
         };
       default:
         return {
@@ -196,138 +157,15 @@ export default function Projects() {
         </h1>
         <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-accent-purple to-transparent mt-1 mb-1" />
         <p className="text-base md:text-lg text-zinc-300 leading-relaxed md:leading-8 font-light max-w-2xl text-balance text-pretty">
-          Active music releases, visual craft, and custom tools. Each project connects sound, image, story, or software into something deliberate, functional, and finished.
-        </p>
-        <p className="text-sm md:text-[15px] text-zinc-400 leading-relaxed font-light max-w-xl text-balance text-pretty">
-          Built across multidisciplinary craft, from heavy guitar arrangements and hand drawing to local-first client-side systems.
+          A selection of the tools, interfaces and 3D models I build, from software for process improvement to projects I use at home.
         </p>
       </section>
 
-      {/* 2. Featured Projects (Realmforged & Ashwrithe) */}
-      <section className="flex flex-col gap-6">
-        <div className="flex items-center justify-between border-b border-white/5 pb-2.5">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-purple animate-pulse" />
-            <h2 className="text-xl md:text-2xl font-semibold text-white font-gothic tracking-wide">
-              Featured Work
-            </h2>
-          </div>
-          <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest font-medium">
-            Creative Worlds
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 md:gap-8">
-          {featuredProjects.map((proj) => {
-            const statusBadge = getStatusBadge(proj.status, proj.statusType);
-            const isPurple = proj.accent === 'purple';
-            const accentClass = isPurple ? 'text-accent-purple' : 'text-accent-cyan';
-
-            return (
-              <GlassCard key={proj.id} accent={proj.accent} className="p-6 md:p-8 flex flex-col justify-between h-full group">
-                <div className="flex flex-col gap-5">
-                  
-                  {/* Top Metadata Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-white/5">
-                    <span className="text-[10px] md:text-xs font-mono uppercase tracking-wider text-accent-purple font-semibold">
-                      {proj.category}
-                    </span>
-                    <div className="flex items-center gap-1.5 self-start sm:self-auto">
-                      <span className={`h-2 w-2 rounded-full ${statusBadge.dotClass}`} />
-                      <span className={`text-[10px] md:text-xs font-mono uppercase tracking-wider font-semibold ${statusBadge.textClass}`}>
-                        {proj.status}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Project Title & Intro */}
-                  <div className="flex flex-col gap-2">
-                    <h3 className="text-3xl sm:text-4xl font-semibold text-white tracking-tight font-gothic">
-                      {proj.title}
-                    </h3>
-                    <p className="text-base md:text-[17px] leading-relaxed md:leading-8 text-zinc-300 font-light text-pretty">
-                      {proj.intro}
-                    </p>
-                  </div>
-
-                  {/* Visual Showcase Banner */}
-                  {proj.image && (
-                    <div className="w-full aspect-[16/10] rounded-xl overflow-hidden border border-white/[0.08] bg-obsidian-950/80 relative shadow-[0_8px_30px_rgba(0,0,0,0.5)] group-hover:border-white/20 transition-all duration-500">
-                      <Image 
-                        src={proj.image} 
-                        alt={proj.imageAlt} 
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 600px"
-                        className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700 ease-out scale-100 group-hover:scale-[1.02]"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/70 via-transparent to-transparent opacity-60 pointer-events-none" />
-                    </div>
-                  )}
-
-                  {/* Role Specification */}
-                  <div className="flex flex-col gap-1 text-xs md:text-sm">
-                    <span className="text-zinc-400 uppercase tracking-widest text-[10px] md:text-xs font-mono font-semibold">
-                      Role
-                    </span>
-                    <p className="text-zinc-300 font-light leading-relaxed font-sans text-sm md:text-[15px] text-pretty">
-                      {proj.role}
-                    </p>
-                  </div>
-
-                  {/* Built Across Pillars */}
-                  <div className="flex flex-col gap-2 pt-2 border-t border-white/5">
-                    <span className="text-zinc-400 uppercase tracking-widest text-[10px] md:text-xs font-mono font-semibold">
-                      Built across
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {proj.builtAcross.map((item, iIdx) => (
-                        <div key={iIdx} className="flex items-center gap-2 text-xs md:text-sm text-zinc-300 font-light">
-                          <span className="text-accent-purple font-mono text-xs select-none">&bull;</span>
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Evidence Highlight Box */}
-                  <div className="bg-obsidian-950/70 rounded-lg p-3.5 border border-white/5">
-                    <span className="text-[10px] md:text-xs font-mono uppercase tracking-widest text-zinc-400 block mb-1 font-semibold">
-                      Evidence
-                    </span>
-                    <p className="text-sm text-zinc-200 font-light leading-relaxed text-pretty">
-                      {proj.evidence}
-                    </p>
-                  </div>
-
-                </div>
-
-                {/* Footer Primary Action */}
-                <div className="pt-4 mt-6 border-t border-white/5 flex justify-end">
-                  <CtaButton
-                    href={proj.link}
-                    target={proj.isExternal ? "_blank" : undefined}
-                    rel={proj.isExternal ? "noopener noreferrer" : undefined}
-                    className="px-6 py-3 text-xs md:text-sm"
-                  >
-                    <span>{proj.cta}</span>
-                    {proj.isExternal ? (
-                      <svg 
-                        className={`w-4 h-4 ${accentClass} aurora-cta-icon transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5`} 
-                        fill="none" 
-                        stroke="currentColor" 
-                        viewBox="0 0 24 24"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
-                    ) : (
-                      <span className="aurora-cta-arrow inline-block" aria-hidden="true">&rarr;</span>
-                    )}
-                  </CtaButton>
-                </div>
-              </GlassCard>
-            );
-          })}
-        </div>
+      <section aria-labelledby="featured-work" className="flex flex-col gap-6">
+        <h2 id="featured-work" className="border-b border-white/5 pb-2.5 text-xl md:text-2xl font-semibold text-white font-gothic tracking-wide">
+          Featured Work
+        </h2>
+        <SelectedWorkCarousel cards={featuredProjects} />
       </section>
 
       {/* 3. Supporting Projects (DMAIC Companion, Home Control Panel, vonporat.com) */}
@@ -345,8 +183,8 @@ export default function Projects() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-7">
-          {supportingProjects.map((proj) => {
-            const statusBadge = getStatusBadge(proj.status, proj.statusType);
+          {Object.values(supportingProjects).map((proj) => {
+            const statusBadge = getStatusBadge(proj.statusType);
             const isPurple = proj.accent === 'purple';
             const accentClass = isPurple ? 'text-accent-purple' : 'text-accent-cyan';
 
@@ -496,7 +334,7 @@ export default function Projects() {
           From initial spark to disciplined execution.
         </h2>
         <p className="text-base md:text-lg text-zinc-300 font-light leading-relaxed text-balance text-pretty">
-          Whether tracking guitars for Realmforged, studying graphite values on paper, or engineering local-first architecture for DMAIC Companion, each medium shares the same standard of focus and refinement.
+          I start with something concrete, like a workflow I want to simplify or a space I want to understand. I build a first version and refine it as I work with it.
         </p>
         <div className="flex flex-col sm:flex-row gap-3.5 mt-2 w-full sm:w-auto">
           <CtaButton 

@@ -19,10 +19,10 @@ export const metadata = {
     url: 'https://vonporat.com/projects/home-control-panel',
     images: [
       {
-        url: `${IMG}/overview-desktop.webp`,
+        url: `${IMG}/overview-desktop-v070.webp`,
         width: 2880,
         height: 1800,
-        alt: 'Desktop control panel with illuminated room tiles, weather, agenda, air quality, coffee and energy cards',
+        alt: 'Overview of the control panel with a greeting, the time, the next calendar event, the weather and At a glance tiles',
       },
     ],
   },
@@ -31,61 +31,95 @@ export const metadata = {
 /* Every screenshot on the page, in reading order. The lightbox browses them in this order. */
 const shots = [
   {
-    src: 'overview-desktop.webp',
+    src: 'overview-desktop-v070.webp',
     title: 'Desktop overview',
-    alt: 'Desktop control panel with illuminated room tiles, weather, agenda, air quality, and the upper parts of the coffee and energy cards.',
-    caption: 'The desktop overview. Rooms, everyday controls and the state of the home, brought together.',
+    alt: 'Overview of the control panel with a greeting, the time, a plain-language summary, the next calendar event, the weather and At a glance tiles for Lights, Climate, Energy and Air.',
+    caption: 'The Overview answers the first questions of the day at a glance.',
   },
   {
-    src: 'home-mobile.webp',
+    src: 'home-mobile-v070.webp',
     phone: true,
     title: 'Home on the phone',
-    alt: 'Phone screen with a swipeable status line, the time, weather with a five-day forecast, and an agenda with sample events. Tabs along the bottom.',
-    caption: 'Home, with tabs along the bottom.',
+    alt: 'The Home tab on a phone with a greeting, the time, a short summary, the next event and the weather forecast. Tabs along the bottom.',
+    caption: 'On the phone, Home gathers the same overview in one column.',
   },
   {
-    src: 'lights-mobile.webp',
+    src: 'lights-mobile-v070.webp',
     phone: true,
     title: 'Lights on the phone',
-    alt: 'Mobile lighting tab with homecoming and bedtime moods above a grid of glowing room tiles with brightness bars and power buttons.',
-    caption: 'Lights: moods and every room as a tile.',
+    alt: 'The Lights tab on a phone with the Moods buttons and room cards that each have a brightness slider and a power button.',
+    caption: 'Each room has its own slider, and moods set the whole house at once.',
   },
   {
-    src: 'room-detail-desktop.webp',
+    src: 'room-detail-desktop-v070.webp',
     title: 'Room detail',
-    alt: 'Open living-room panel showing room brightness, current and target temperature with schedule, manual and off modes, and individual lamp controls.',
-    caption: 'Open a room to reach heating, individual lights and more detailed adjustments.',
+    alt: 'An open living room showing whole-room brightness, heating with the target temperature and schedule, manual and off modes, and the individual lights.',
+    caption: 'Opening a room brings its lights and heating together.',
   },
   {
-    src: 'air-comfort-mobile.webp',
+    src: 'lightmap-floorplan.webp',
+    width: 1714,
+    height: 1264,
+    title: 'Light map',
+    alt: 'A rendered floor plan of the main floor seen from above, with glowing points where lamps are on and grey points where they are off.',
+    caption: 'The light map: a render of the house, with each lamp shown where it really is.',
+  },
+  {
+    src: 'lights-desktop.webp',
+    title: 'Lights',
+    alt: 'The Lights tab with the 3D light map of the house next to the list of lights that are on right now, room by room, each with its own switch.',
+    caption: 'The light map shows each lamp in its real colour, next to what is on right now.',
+  },
+  {
+    src: 'climate-desktop.webp',
+    title: 'Climate',
+    alt: 'The Climate tab with the indoor temperature, a summary sentence and every room on the same temperature scale with its target.',
+    caption: 'All rooms share one scale, so the cold ones stand out.',
+  },
+  {
+    src: 'air-comfort-mobile-v070.webp',
     phone: true,
     title: 'Air comfort',
-    alt: 'Living-room detail with temperature and humidity plotted as a dot towards humid, and a short tip to air the room.',
-    caption: 'Temperature and humidity become a position, a description and a practical tip.',
+    alt: 'Air comfort for the living room on a phone, with a 24-hour temperature graph above a circle that places the room between warm, cold, dry and humid, and the verdict Comfortable.',
+    caption: 'Temperature and humidity become one simple verdict and a short tip.',
   },
   {
-    src: 'energy-desktop.webp',
+    src: 'energy-desktop-v070.webp',
     title: 'Energy',
-    alt: "Energy tab showing the house drawing from the grid at night, solar production at zero, today's totals and the current electricity price marked expensive.",
-    caption: 'An evening snapshot: the house is drawing from the grid and solar production is zero.',
+    alt: "The Energy tab at night with the house's power use right now, a flow from solar and the grid to the house and charger, and today's key figures.",
+    caption: 'An evening snapshot: all the power comes from the grid, and the tab shows what today has cost.',
   },
   {
-    src: 'energy-mobile.webp',
+    src: 'energy-mobile-v070.webp',
     phone: true,
     title: 'Energy on the phone',
-    alt: "Phone energy view with a flow diagram from grid to house, solar at zero, today's totals and the current electricity price marked expensive.",
-    caption: 'The same evening on the phone: live flow, today’s totals and the price right now.',
+    alt: 'The Energy tab on a phone with the current power use, the solar and grid split and the energy flow.',
+    caption: 'The same evening on the phone: the live flow and the cost per hour.',
   },
   {
-    src: 'coffee-settings-desktop.webp',
+    src: 'battery-desktop.webp',
+    width: 2880,
+    height: 902,
+    title: 'Battery calculator',
+    alt: 'The battery calculator comparing what a 5, 10 or 15 kWh home battery would have saved, with monthly bars and a note that payback needs a full year of data.',
+    caption: 'A November result: with almost no solar surplus, a battery would have saved 9 SEK so far.',
+  },
+  {
+    src: 'coffee-settings-desktop-v070.webp',
     title: 'Coffee settings',
-    alt: 'Coffee machine detail panel with drink choices, cup statistics, maintenance status and child lock.',
+    alt: 'The coffee machine settings with all drinks, cup statistics, maintenance status and the child lock.',
     caption: 'The coffee card’s deeper controls. The morning routine itself runs in Home Assistant.',
   },
   {
-    src: 'hobby-room-desktop.webp',
+    src: 'media-tv-desktop.webp',
+    title: 'TVs and sound',
+    alt: 'Two TV cards with a direction pad, playback and volume buttons and Movie night, above the Sonos card with volume and sound modes such as Night sound and Speech enhancement.',
+    caption: 'Every TV gets the same remote, with Movie night one tap away.',
+  },
+  {
+    src: 'hobby-room-desktop-v070.webp',
     title: 'Hobby room',
-    alt: 'Hobby-room page with five lighting modes, coloured lighting zones, a TV remote, and temperature and humidity graphs.',
+    alt: 'The Hobby room page with modes, light zones with colour presets, TV controls, and temperature and humidity for the instruments.',
     caption: 'The hobby room: one space, with different settings for the things I do here. The same modes are also set up as scripts for a Stream Deck+ on my desk.',
   },
 ];
@@ -114,7 +148,7 @@ const facts = [
   { label: 'Role', value: 'Concept, interface design, requirements and testing' },
   { label: 'Platform', value: 'Home Assistant on a Raspberry Pi 4' },
   { label: 'Used on', value: 'Phone and computer, every day' },
-  { label: 'Started', value: 'October 2026, now at version 0.39' },
+  { label: 'Started', value: 'October 2026, now at version 0.70' },
 ];
 
 const systemParts = [
@@ -143,7 +177,7 @@ const systemParts = [
 const designPoints = [
   {
     title: 'Rooms first',
-    text: 'Each room tile combines temperature, lighting status and brightness. A power button controls the room; dragging across the tile adjusts the light level.',
+    text: 'Each room card combines temperature, lighting status and brightness. A power button controls the room, and a slider sets the light level.',
   },
   {
     title: 'Details on demand',
@@ -206,7 +240,7 @@ export default function HomeControlPanelPage() {
         </div>
 
         <Shot
-          src="overview-desktop.webp"
+          src="overview-desktop-v070.webp"
           priority
         />
 
@@ -242,12 +276,12 @@ export default function HomeControlPanelPage() {
       <section className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-10 md:gap-16 items-center">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[480px] w-full mx-auto md:mx-0 md:w-[480px]">
           <Shot
-            src="home-mobile.webp"
+            src="home-mobile-v070.webp"
             className="hidden sm:flex"
             sizes="230px"
           />
           <Shot
-            src="lights-mobile.webp"
+            src="lights-mobile-v070.webp"
             sizes="(max-width: 640px) 280px, 230px"
           />
         </div>
@@ -283,7 +317,7 @@ export default function HomeControlPanelPage() {
           <div className="flex flex-col gap-3 border-l border-accent-purple/50 pl-5">
             <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-accent-purple">What I built</h3>
             <p className="text-sm md:text-[15px] text-zinc-300 font-light leading-relaxed text-pretty">
-              The interface, the hobby-room page, the energy diagram, the air-comfort indicator and the way it all behaves. I also connected and organised the devices, configured the routines and created the lighting scenes. As with <Link href="/projects/dmaic-companion" className="text-white underline decoration-accent-purple/60 underline-offset-4 hover:text-accent-purple transition-colors">DMAIC Companion</Link>, I set the direction and test every step at home, while an AI coding assistant (Claude Code) writes the code.
+              The interface, the hobby-room page, the energy diagram, the light map, the air-comfort indicator, the battery calculator and the way it all behaves. I also connected and organised the devices, configured the routines and created the lighting scenes. As with <Link href="/projects/dmaic-companion" className="text-white underline decoration-accent-purple/60 underline-offset-4 hover:text-accent-purple transition-colors">DMAIC Companion</Link>, I set the direction and test every step at home, while an AI coding assistant (Claude Code) writes the code.
             </p>
           </div>
           <div className="flex flex-col gap-3 border-l border-white/15 pl-5">
@@ -311,13 +345,51 @@ export default function HomeControlPanelPage() {
         </div>
 
         <Shot
-          src="room-detail-desktop.webp"
+          src="room-detail-desktop-v070.webp"
         />
+
+        {/* Light map */}
+        <div className="flex flex-col gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-[1.15fr_1fr] gap-10 md:gap-14 items-center rounded-2xl border border-white/[0.08] bg-obsidian-950/60 p-6 md:p-10">
+            <Shot
+              src="lightmap-floorplan.webp"
+              sizes="(max-width: 768px) 100vw, 600px"
+            />
+            <div className="flex flex-col gap-5">
+              <span className="text-xs font-mono uppercase tracking-[0.2em] text-accent-cyan">Seeing the house</span>
+              <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-white font-gothic text-balance">The lights, where they really are.</h3>
+              <p className="text-base text-zinc-300 font-light leading-relaxed text-pretty">
+                The Lights tab on the computer opens with a light map: a render of my own 3D model of the house, where every lamp glows in its real colour and brightness.
+              </p>
+              <p className="text-base text-zinc-300 font-light leading-relaxed text-pretty">
+                A tap on a lamp turns it on or off, and a tap on a room opens it. Beside the map, a list shows everything that is on right now, room by room.
+              </p>
+            </div>
+          </div>
+          <Shot
+            src="lights-desktop.webp"
+          />
+        </div>
+
+        {/* Climate */}
+        <div className="flex flex-col gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-6 lg:gap-20">
+            <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-white font-gothic text-balance">
+              Every room on the same scale.
+            </h3>
+            <p className="text-base text-zinc-300 font-light leading-relaxed text-pretty max-w-2xl">
+              The climate view starts with the temperature inside and a sentence about what the heating is doing. Below it, every room sits on the same scale with its target marked, so a cold room stands out at once. Each room card has plus and minus for the target, and its detail view shows the last 24 hours.
+            </p>
+          </div>
+          <Shot
+            src="climate-desktop.webp"
+          />
+        </div>
 
         {/* Making information readable */}
         <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-10 md:gap-16 items-center rounded-2xl border border-white/[0.08] bg-obsidian-950/60 p-6 md:p-10">
           <Shot
-            src="air-comfort-mobile.webp"
+            src="air-comfort-mobile-v070.webp"
           />
           <div className="flex flex-col gap-5">
             <span className="text-xs font-mono uppercase tracking-[0.2em] text-accent-cyan">Making information readable</span>
@@ -338,16 +410,32 @@ export default function HomeControlPanelPage() {
               Where the electricity is going.
             </h3>
             <p className="text-base text-zinc-300 font-light leading-relaxed text-pretty max-w-2xl">
-              The energy view shows the flow between the solar panels, the house, the grid and the car charger, with today’s totals underneath. The price card compares the current price with the rest of the day and marks the cheapest three hours in a row.
+              The energy view shows the flow between the solar panels, the house, the grid and the car charger, with today’s totals underneath. Costs follow our real fixed-price contract, including grid fees and energy tax, and a monthly card forecasts the bill. The spot price is still there for comparison, with the cheapest three hours in a row marked.
             </p>
           </div>
           <Shot
-            src="energy-desktop.webp"
+            src="energy-desktop-v070.webp"
             className="hidden md:flex"
           />
           <Shot
-            src="energy-mobile.webp"
+            src="energy-mobile-v070.webp"
             className="md:hidden"
+          />
+        </div>
+
+        {/* Battery calculator */}
+        <div className="flex flex-col gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-6 lg:gap-20">
+            <div className="flex flex-col gap-4">
+              <span className="text-xs font-mono uppercase tracking-[0.2em] text-accent-cyan">Testing an idea first</span>
+              <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-white font-gothic text-balance">Would a home battery pay off?</h3>
+            </div>
+            <p className="text-base text-zinc-300 font-light leading-relaxed text-pretty max-w-2xl">
+              Instead of guessing, the panel replays our real hourly meter data through a simulated 5, 10 or 15 kWh battery. It charges only from solar surplus and discharges instead of buying from the grid. In November there is almost no surplus, so the answer will take a full year of data.
+            </p>
+          </div>
+          <Shot
+            src="battery-desktop.webp"
           />
         </div>
       </section>
@@ -379,8 +467,26 @@ export default function HomeControlPanelPage() {
             </ol>
           </div>
           <Shot
-            src="coffee-settings-desktop.webp"
+            src="coffee-settings-desktop-v070.webp"
           />
+        </div>
+
+        {/* Movie night */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
+          <Shot
+            src="media-tv-desktop.webp"
+            className="order-2 lg:order-1"
+          />
+          <div className="flex flex-col gap-5 order-1 lg:order-2">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-accent-purple">An evening on the sofa</span>
+            <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-white font-gothic">One tap for movie night.</h3>
+            <p className="text-base text-zinc-300 font-light leading-relaxed text-pretty">
+              Each TV has the same remote in the panel. Movie night asks first, then dims the lights that are on in the room, switches on the TV and Ambilight, and opens Plex with the right TV already selected.
+            </p>
+            <p className="text-base text-zinc-300 font-light leading-relaxed text-pretty">
+              The Sonos soundbar sits alongside, with volume and the sound modes I actually use. The rest of its settings wait behind a gear icon.
+            </p>
+          </div>
         </div>
 
         {/* Hobby room */}
@@ -400,7 +506,7 @@ export default function HomeControlPanelPage() {
             </div>
           </div>
           <Shot
-            src="hobby-room-desktop.webp"
+            src="hobby-room-desktop-v070.webp"
           />
         </div>
       </section>
@@ -455,7 +561,7 @@ export default function HomeControlPanelPage() {
               <div className="flex flex-col gap-2">
                 <h3 className="text-base font-semibold text-white">A custom dashboard component</h3>
                 <p className="text-sm text-zinc-300 font-light leading-relaxed text-pretty">
-                  Plain JavaScript, HTML and CSS in one file, registered as Web Components inside Home Assistant’s dashboard. The code is served from the Raspberry Pi and runs in the browser, with no framework or build step.
+                  Plain JavaScript, HTML and CSS, registered as Web Components inside Home Assistant’s dashboard. The code is served from the Raspberry Pi and runs in the browser, with no framework or build step.
                 </p>
               </div>
               <div className="flex flex-col gap-2">
@@ -491,7 +597,7 @@ export default function HomeControlPanelPage() {
           <div className="rounded-xl border border-white/[0.08] bg-obsidian-950/60 p-6 md:p-7 flex flex-col gap-4">
             <span className="text-xs font-mono uppercase tracking-[0.2em] text-accent-cyan">Now</span>
             <p className="text-sm md:text-[15px] text-zinc-300 font-light leading-relaxed text-pretty">
-              I use the panel every day on my phone and computer, and it is the default view for everyone at home. The first version ran on 18 October 2026; ten days later it is at version 0.39.
+              I use the panel every day on my phone and computer, and it is the default view for everyone at home. The first version ran on 18 October 2026; six weeks later it is at version 0.70.
             </p>
             <p className="text-sm md:text-[15px] text-zinc-300 font-light leading-relaxed text-pretty">
               Daily use gives me small, specific things to refine: how a control responds, what deserves space and what can stay one step further in.
@@ -501,14 +607,13 @@ export default function HomeControlPanelPage() {
             <span className="text-xs font-mono uppercase tracking-[0.2em] text-accent-purple">Next</span>
             <ul className="flex flex-col gap-3 text-sm md:text-[15px] text-zinc-300 font-light leading-relaxed">
               <li className="flex gap-3"><span className="text-accent-purple" aria-hidden="true">&bull;</span><span>A wall-mounted tablet in the hallway. Kiosk mode is ready, but the tablet is not installed yet.</span></li>
-              <li className="flex gap-3"><span className="text-accent-purple" aria-hidden="true">&bull;</span><span>Charging the car during the cheapest hours of the day.</span></li>
-              <li className="flex gap-3"><span className="text-accent-purple" aria-hidden="true">&bull;</span><span>Household consumption hour by hour, next to the price chart.</span></li>
+              <li className="flex gap-3"><span className="text-accent-purple" aria-hidden="true">&bull;</span><span>A real answer from the battery calculator, once it has a full year of data, summer included.</span></li>
             </ul>
           </div>
         </div>
 
         <p className="text-xs text-zinc-500 leading-relaxed max-w-3xl text-pretty">
-          About the screenshots: real captures of the running panel, taken on 28 October 2026 in its own demo mode. Names are anonymised, calendar events are sample data, and the alarm, lock and doorbell are hidden. Phone views were captured with phone emulation. The air purifier’s filter value has been unavailable since its integration was re-added, so the overview shows it as a warning.
+          About the screenshots: real captures of the running panel at version 0.70, taken on 28 November 2026 in its own demo mode. The panel is in Swedish at home; for these captures it ran in an English display mode I added for the purpose. Names are anonymised, calendar events are sample data, and the alarm, lock, doorbell and shopping list are hidden. Phone views were captured with phone emulation.
         </p>
       </section>
 

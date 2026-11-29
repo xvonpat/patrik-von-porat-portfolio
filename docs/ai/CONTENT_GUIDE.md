@@ -72,7 +72,7 @@ Use technical terms when they add accuracy, explaining their role in context:
 - **Controlled sentences**: Balance short and medium sentences; avoid fragments used only to imitate luxury advertising.
 - **One paragraph, one job**: Each paragraph develops one clear thought and transitions naturally.
 - **Remove repetition**: Give each section a distinct job rather than repeating the same biographical summary.
-- **No dashes as punctuation**: Do not use em dashes (—) or spaced en dashes ( – ) in public copy, alt text or metadata. Patrik reads them as a sign of AI-written text. Rephrase with a comma, colon, full stop or parentheses. En dashes in number ranges (`1998–2023`) are fine.
+- **No dashes as punctuation**: Do not use em dashes (—) or spaced en dashes ( – ) in public copy, alt text or metadata. Patrik reads them as a sign of AI-written text. Rephrase with a comma, colon, full stop or parentheses. En dashes in number ranges (`1998–2023`) are fine. Exception: CMS gallery titles may use dashes (approved by Patrik).
 
 ## Preferred language
 
