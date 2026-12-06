@@ -20,25 +20,25 @@ export const metadata = {
 
 const experiments = [
   {
-    title: 'One late delivery',
-    text: 'A dot represents a delivery, and its position tells you how many days it took. Before moving the slowest delivery further to the right, predict which measure will follow it. In the run shown here, the mean reaches seven days. The median stays at five because the delivery in the middle of the ordered set is still the same.',
+    title: 'What changes when one delivery is late?',
+    text: 'Each dot is a delivery. In the app I can drag the slowest one a few weeks further out. I know the average will move. Will the median move too?',
     file: '08-mean-median-extreme.webp',
     alt: 'Delivery times on a dot plot with markers at seven days for the mean and five for the median',
-    caption: 'Drag the outlier again and the gap between the two markers grows.',
+    caption: 'One late order pulls the mean up to seven days. The middle delivery still took five days, so the median stays put.',
   },
   {
-    title: 'A filling line centred on 500 grams',
-    text: 'A line can hit its target on average while sending too many packs outside tolerance. Pin the original curve and double the standard deviation. StatLab keeps the axes and the specification limits fixed. The wider curve is lower, and the shaded area between the limits shrinks to 38.29%. The dashed curve preserves the original run so you can trace what changed.',
+    title: 'How many packs meet the weight limits?',
+    text: 'The filling line averages 500 grams. I can pin that first run on screen, then double the standard deviation. Both curves use the same scale, so I can see exactly where the extra spread takes the packs beyond the weight limits.',
     file: '05-normal-compare.webp',
     alt: 'A wider green density curve over a taller dashed reference, with the area between the two filling limits shaded',
-    caption: 'Both runs have the same mean. Changing the spread alone changes the share of packs that meet the specification.',
+    caption: 'The dashed curve marks the first run. With twice the spread, only 38.29% of packs fall between the limits.',
   },
   {
     title: 'Two machines, three peaks',
-    text: 'One machine runs faster than the other. Draw two cycle times and take their average. Two fast cycles give a low mean, two slow cycles give a high one, and a mixed pair falls between them. Repeat the draw 2,000 times and those combinations form three peaks. Overlaying the normal approximation makes it easy to see where it misses at this sample size.',
+    text: 'One machine runs faster than the other. In the sampling lab I can draw two cycle times, average them and repeat that 2,000 times. Why do those averages cluster in three places when there are only two machines?',
     file: '14-clt-two-machines.webp',
     alt: 'Two peaks in the population of cycle times above a histogram with three peaks for the means of pairs',
-    caption: 'The population, one sample and the distribution of sample means share a horizontal scale.',
+    caption: 'The three peaks come from the pairs I can draw. Two fast cycles land on the left, a mixed pair in the middle and two slow cycles on the right.',
   },
 ];
 
@@ -69,8 +69,8 @@ export default function StatLabPage() {
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-accent-cyan">Statistics · Interactive learning</p>
           <h1 className="my-4 font-gothic text-5xl font-semibold text-white md:text-6xl">StatLab</h1>
-          <p className="text-xl leading-relaxed">What does a typical delivery time mean when one order arrives weeks late?</p>
-          <p className="mt-4 leading-7">I built StatLab around questions like this. Each of its five laboratories puts a statistical idea into your hands. You can move an observation, keep a reference on screen and test a prediction against synthetic data from operations, logistics and quality work.</p>
+          <p className="text-xl leading-relaxed">StatLab is an app I built to try out statistics on the kinds of questions that come up in logistics and quality work.</p>
+          <p className="mt-4 leading-7">I started building it while reading <cite>Naked Statistics</cite>. I wanted to take an idea from the book, guess what would happen and then change the data myself. The app now has five labs where I can do that with simulated deliveries, pack weights and machine cycle times.</p>
         </div>
         <Shot src="01-overview.webp" sizes={shotSizes} priority />
       </header>
@@ -87,9 +87,9 @@ export default function StatLabPage() {
 
       <section className="mt-12 grid items-start gap-6 border-t border-white/10 pt-9 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <h2 className="font-gothic text-3xl font-semibold text-white">Where to go after an experiment</h2>
-          <p className="mt-4 leading-7">Select standard error on the knowledge map and you can trace it back to standard deviation, open its definition or return to the sampling lab. Four guided paths connect these activities, including one for Lean Six Sigma. The notebook keeps your notes and your own assessment of what needs another pass.</p>
-          <p className="mt-4 leading-7">The simulations use seeds so an experiment can be repeated. The calculations behind the charts and worked examples are tested against SciPy, NumPy and high-precision arithmetic.</p>
+          <h2 className="font-gothic text-3xl font-semibold text-white">Following a question back to the lab</h2>
+          <p className="mt-4 leading-7">If I get stuck on standard error, I can select it on the knowledge map, see how it relates to standard deviation and go back to the sampling lab to try it again. I use the notebook to keep track of what I want to revisit.</p>
+          <p className="mt-4 leading-7">Four guided paths link the experiments, including one for Lean Six Sigma. Each simulation can be repeated with the same data.</p>
         </div>
         <Shot src="17-knowledge-map.webp" sizes={shotSizes} />
       </section>
