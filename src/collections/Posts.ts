@@ -190,11 +190,16 @@ export const Posts: CollectionConfig = {
             resolvedSeo.ogImage = getRelationId(resolvedSeo.ogImage);
           }
 
-          // 6. Canonical URL: If Canonical URL is empty and slug exists, generate: https://vonporat.com/blog/[slug]
-          if (!resolvedSeo.canonicalUrl || typeof resolvedSeo.canonicalUrl !== 'string' || resolvedSeo.canonicalUrl.trim() === '') {
-            if (resolvedSlug) {
-              resolvedSeo.canonicalUrl = `https://vonporat.com/blog/${resolvedSlug}`;
-            }
+          // 6. Follow slug changes only for an unchanged self-link. Keep editorial overrides.
+          const previousSlug = originalDoc?.slug;
+          const canonical = typeof resolvedSeo.canonicalUrl === 'string' ? resolvedSeo.canonicalUrl.trim() : '';
+          const followsPreviousSlug =
+            previousSlug && previousSlug !== resolvedSlug &&
+            resolvedSeo.canonicalUrl === originalDoc.seo?.canonicalUrl &&
+            (canonical === `https://vonporat.com/blog/${previousSlug}` || canonical === `/blog/${previousSlug}`);
+
+          if (resolvedSlug && (!canonical || followsPreviousSlug)) {
+            resolvedSeo.canonicalUrl = `https://vonporat.com/blog/${resolvedSlug}`;
           }
 
           data.seo = resolvedSeo;
@@ -486,7 +491,7 @@ export const Posts: CollectionConfig = {
             return true;
           },
           admin: {
-            description: 'Canonical URL defaults to the public blog URL (https://vonporat.com/blog/[slug]) if left empty.',
+            description: 'Leave blank to use the post URL. It follows slug changes automatically. A custom destination stays in place.',
           },
         },
       ],

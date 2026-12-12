@@ -47,26 +47,28 @@ Home · Projects · Music · Art · Gallery · Blog · About · Contact
 
 ### Current Website Status
 
+The public site was checked on 2026-12-12. Approval dates and outstanding issues are tracked in [PLANS.md](./docs/ai/PLANS.md).
+
 | Page / Route | Status | Notes |
 | --- | --- | --- |
 | **Home** (`/`) | Approved & locked | Hero over the selectable WebGL background (`harmonic-nexus` default), Selected Work carousel, Explore by discipline, How I Work, Currently, Journal preview, closing exit. |
-| **Projects** (`/projects`) | Approved & locked | Featured Work (Realmforged, Ashwrithe) and Broader Practice (DMAIC Companion, Home Control Panel, vonporat.com). Publicly visible. |
-| **Case studies** (`/projects/dmaic-companion`, `/projects/home-control-panel`) | Approved | Full project pages linked from the Projects cards. |
+| **Projects** (`/projects`) | Approved & locked | Featured Work shows 3D House Model, StatLab, Home Control Panel and DMAIC Companion. Broader Practice covers DMAIC Companion, Home Control Panel and vonporat.com. |
+| **Case studies** | Live | [StatLab](https://www.vonporat.com/projects/statlab), [Home Control Panel](https://www.vonporat.com/projects/home-control-panel) and [DMAIC Companion](https://www.vonporat.com/projects/dmaic-companion). The house model opens the [3D House gallery](https://www.vonporat.com/gallery?category=3d-house). |
 | **Music** (`/music`) | Approved & locked | Realmforged & Ashwrithe priority, verified discography, Freternia/Cromonic legacy history. |
-| **Art** (`/art`) | Approved & locked | Curated Traditional Studies, Tattoo Practice and Physical Craft (Miniatures & 3D Prints), full lightbox. |
-| **Gallery** (`/gallery`) | Approved & locked | CMS-driven photo gallery with albums and categories, static fallback data. |
+| **Art** (`/art`) | Approved & locked | Physical Craft and build logs, Traditional Studies, Tattoo Practice and a lightbox. |
+| **Gallery** (`/gallery`) | Approved & locked | CMS collections for 3D Prints, Summer 2026 and 3D House, with a static fallback. |
 | **About** (`/about`) | Approved & locked | Editorial hero with portrait, Core Facts, background and pull quote, image triptych, How I Work matrix, capabilities, closing. |
-| **Contact** (`/contact`) | Approved & locked | Personal-note layout: reasons to write, direct-line panel (email CTA, copyable address, LinkedIn, Threads, Instagram), signature. Form-free. |
-| **Blog index** (`/blog`) | Under review | Redesigned editorial journal with category filters (`Music`, `Visual Art`, `Making`, `Technology`, `Process`, `Personal`, `Projects`) and text-led cards implemented; awaiting final review. |
+| **Contact** (`/contact`) | Approved & locked | Email and copyable address, LinkedIn, X and Instagram. The X handle differs from the shared label. |
+| **Blog index** (`/blog`) | Under review | Journal with a lead story, nine CMS categories including 3D Modelling and Learning, and text cards for posts without images. |
 | **Blog post** (`/blog/[slug]`) | Outside review | Individual article rendering templates. |
-| **Global consistency audit** | Pending | Cross-page typography and navigation review (footer tagline and link audit done 2026-10-22). |
-| **Final QA & performance audit** | Pending | Comprehensive site-wide accessibility, SEO, and mobile performance audit. |
+| **Global consistency audit** | In progress | The navigation order and footer text matched across 29 pages. Visual checks remain open. |
+| **Final QA & performance audit** | Pending | All 18 published articles now have matching canonical paths after [two corrections](./docs/ai/PLANS.md#production-check). Eight articles are missing from the sitemap. Full accessibility and mobile checks remain open. |
 
 ## Content Ownership
 
 - **Blog** is the primary CMS-driven public section (`posts` and `categories` collections).
 - **Gallery** is CMS-driven (`gallery-images`, `gallery-albums`, `gallery-categories`) with static fallback data in the repository.
-- **Site Settings** (`site-settings` Global) allows 1-click switching of background theme (`harmonic-nexus`, `ferrofluid-pickup`, `obsidian-shard`, `chladni-plate`, `ink-in-water`, `contour-flow`, `alpine-landscape`) from the Payload Admin Dashboard.
+- **Site Settings** (`site-settings`) offers seven homepage themes. The default is Harmonic Nexus. On 2026-12-12 the homepage supplied Obsidian Shard. The [technical reference](./docs/ai/TECHNICAL_SYSTEM.md) lists all options and distinguishes the local Liquid Glass work.
 - **Home, Music, Art, Projects, About, and Contact** remain repository-managed by default.
 - New Payload collections or broader CMS migrations require an observed maintenance need and explicit approval.
 - Draft and private content must never be exposed publicly.

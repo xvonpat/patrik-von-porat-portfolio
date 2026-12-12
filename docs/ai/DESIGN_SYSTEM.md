@@ -1,6 +1,6 @@
 # vonporat.com — Design System
 
-Last reviewed: 2026-10-22
+Public site reviewed on 2026-12-12.
 
 ## Purpose
 
@@ -83,7 +83,7 @@ Perceived speed, immediate response, and minimal layout shift are essential to a
 
 ## Background and atmosphere
 
-The homepage hero employs a multi-theme interactive 3D WebGL sculpture engine (`DigitalSculpture`) positioned as a non-intrusive backdrop:
+The homepage uses `DigitalSculpture` as its WebGL backdrop. Harmonic Nexus is the default in the code. On 2026-12-12 the public homepage supplied Obsidian Shard as the selected theme.
 - **Harmonic Nexus** (Default): 3D cymatic guitar strings and a particle attractor around an obsidian core beside the hero text.
 - **Ferrofluid Pickup**: Gloss-black magnetic fluid rising in six spike crowns over the pole pieces of a guitar pickup; the fluid stays black and is lit only by violet, cyan and bone reflections.
 - **Obsidian Shard**: One tall piece of black volcanic glass with sharp fracture faces, lit like a product photograph; a bone key light draws the highlights and violet and cyan lamps glint through its thin edges.
@@ -105,9 +105,9 @@ Avoid:
 Typography should feel editorial, intentional, and contemporary, supporting both artistic expression and clear long-form reading.
 
 ### Type roles
-- **Display / Heading**: Expressive editorial serif/gothic style (`font-gothic`), with clean sans exceptions on selected featured components (such as the featured `LATEST NOTE` journal card using `font-sans font-medium`).
-- **Body**: Clean, highly readable sans-serif typography (`font-sans`).
-- **Labels / Eyebrows**: Monospace tracking (`font-mono tracking-[0.2em]` to `[0.3em]`).
+- **Headings** use Unbounded, a sans-serif family mapped to the existing `font-gothic` class. The featured journal card uses `font-sans font-medium`.
+- **Body copy** uses Manrope (`font-sans`).
+- **Labels and eyebrows** use DM Mono (`font-mono`) with tracking from `0.2em` to `0.3em`.
 
 ### Line length and measure
 - Long-form body text should use a readable measure (`max-w-2xl` to `max-w-4xl`).
@@ -135,11 +135,13 @@ Left alignment is preferred for reading, introductions, and editorial hierarchy.
 
 The main navigation (`Navbar.js`) is a floating smoked-glass capsule:
 - **Surface**: Dark translucent graphite (`bg-obsidian-900/80`) with backdrop blur and subtle border.
-- **Current implemented navigation order**: `Home`, `Projects`, `Music`, `Art`, `Blog`, `About`, `Contact`.
-- **Desktop**: Centered floating capsule with active pill state.
-- **Mobile**: Responsive hamburger menu expanding to a clean dark backdrop panel.
+- **Menu order** is Home, Projects, Music, Art, Gallery, Blog, About, Contact.
+- **Desktop** uses a thin gradient underline for the current link. It moves to the hovered or focused item.
+- **Mobile** uses a hamburger menu and gradient text for the current page. Nested project and blog routes retain their parent section.
 
 ## Surfaces and glass
+
+The production reference uses smoked glass. The local Liquid Glass experiment adds optional WebGL2 effects to cards, buttons and navigation. Its release is unconfirmed. See the [technical notes](./TECHNICAL_SYSTEM.md#local-liquid-glass-work).
 
 Glass is a selective material, not the identity itself.
 - **Appropriate uses**: Main navigation capsule, elevated feature cards, lightbox modal, compact overlays.
@@ -230,25 +232,25 @@ Mobile is a first-class layout, not a compressed desktop view:
 Strongest brand impression: hero over the selectable WebGL background, then the Selected Work carousel (snap scrolling, arrow buttons, centre card scaled up and in colour, edges faded; stacked below 1024px), 3 Core Expressions, 4-stage Process, Currently, Journal preview.
 
 ### Projects (`/projects`)
-Curated showcase: 2 Featured Work cards (`Realmforged`, `Ashwrithe`) with status badges and evidence + 3 Broader Practice cards (`DMAIC Companion`, `Home Control Panel`, `vonporat.com`). Case studies use a metadata grid, wide screenshots, phone screenshots in portrait frames, technology layers and a status/roadmap pair.
+The Featured Work carousel shows `3D House Model`, `StatLab`, `Home Control Panel` and `DMAIC Companion`. Broader Practice presents three detailed entries for DMAIC Companion, Home Control Panel and vonporat.com. StatLab and Home Control Panel share the `ShotLightbox` screenshot viewer. The house model links to Gallery.
 
 ### Music (`/music`)
-Active project showcases, discography release cards with high-contrast cover art, and legacy band timeline.
+Current projects lead into three selected releases, then Bands & Contributions with role descriptions for Freternia and Cromonic. The closing section links to Projects and Contact.
 
 ### Art (`/art`)
-Curated practice showcases with interactive full-screen lightbox zoom.
+Physical Craft leads with Leatherface Diorama, The Butcher Bust, Conan the Barbarian and Space Marine. A process overview and build logs precede Traditional Studies and Tattoo Practice. Preserve the lightbox and the focus on handmade work. AI-generated imagery is excluded.
 
-### Art (`/art`) note
-No AI-generated imagery; the page shows hand-made work only.
+### Gallery (`/gallery`)
+Visitors choose a collection and, where available, an album. The gallery provides orientation filters, a choice of two, three or four columns, and a slideshow. Links from Art and Projects can open a specific collection or album.
 
 ### About (`/about`)
 Editorial rhythm instead of repeated centred sections: split hero with the portrait, large-value Core Facts band, sticky Background heading beside the narrative, oversized pull quote, linked image triptych (grayscale until hover), How I Work matrix (subgrid rows aligned across the four steps), equal-height capability cards, merged closing.
 
 ### Contact (`/contact`)
-Short personal note: left column with heading, intro, three numbered reasons and the signature; right column "Direct line" panel with the email CTA, visible address with Copy, and LinkedIn, Threads and Instagram. Email comes first on mobile.
+A short personal note pairs the introduction, numbered reasons to write and signature with a Direct line panel. The panel includes the email action, copyable address, LinkedIn, X and Instagram. Email comes first on mobile. The handle mismatch is tracked in [PLANS.md](./PLANS.md#production-check).
 
 ### Blog (`/blog`)
-Editorial journal: `JOURNAL` eyebrow, category filters (`Music`, `Visual Art`, `Making`, `Technology`, `Process`, `Personal`, `Projects`), dynamic `LATEST NOTE` featuring the Clean Sans heading treatment (`font-sans font-medium text-2xl sm:text-3xl md:text-4xl`), and text-led fallback cards.
+The journal uses a `JOURNAL` eyebrow, a dynamic `LATEST NOTE` with a Manrope heading (`font-sans font-medium text-2xl sm:text-3xl md:text-4xl`), and text cards when images are absent. Allow the filter row to accommodate the full CMS list, including 3D Modelling and Learning. See the [current categories](./CONTENT_GUIDE.md#journal-filters-and-articles).
 
 ## Accessibility
 

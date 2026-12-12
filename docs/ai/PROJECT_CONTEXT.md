@@ -1,6 +1,6 @@
 # vonporat.com — Project Context
 
-Last reviewed: 2026-10-22
+Public site reviewed on 2026-12-12.
 
 ## Purpose of this document
 
@@ -120,31 +120,25 @@ The site should:
 - **Realmforged** — active power/symphonic metal project with released music and an album in development.
 - **Ashwrithe** — developing dark extreme metal project with ritual atmosphere and controlled visual identity.
 - **Selected Releases** — *Through Ash and Light*, *Echoes of Betrayal*, *Spiritbound*.
-- **Selected History** — Freternia (1998–2023) and Cromonic (2014–2017).
+- **Bands & Contributions** presents Freternia and Cromonic. The site gives Patrik's roles in these bands. Their dates are background information.
 
 ### Art (`/art`)
-- **Traditional Studies** — graphite eye studies and drawing exercises.
-- **Tattoo Practice** — synthetic reelskin studies (skull & flow, Mario linework/shading).
-- **Physical Craft (Miniatures & 3D Prints)**: painted resin busts (The Butcher, Conan).
+- **Physical Craft** opens with Leatherface Diorama, The Butcher Bust, Conan the Barbarian and Space Marine. The page connects finished work with the steps behind it.
+- **Traditional Studies** includes Self-Portrait, Eye Study and Can Study.
+- **Tattoo Practice** covers synthetic-skin exercises in linework, shading and composition.
 
 ### Gallery (`/gallery`)
-Photo albums and build progress (for example Eddie the Trooper), managed in Payload CMS.
+Payload CMS supplies photos and build logs. The 3D Prints collection follows Eddie the Trooper, Darth Vader Diorama and Leatherface. Summer 2026 and 3D House show photography and digital modelling.
 
 ### Projects (`/projects`)
-Curated **Selected Work** showcase:
-- **Featured Work**: Realmforged (Active), Ashwrithe (In Development)
-- **Broader Practice**: DMAIC Companion (Live · Invite only), Home Control Panel (In Development), vonporat.com (Live)
-- **Case studies**: `/projects/dmaic-companion`, `/projects/home-control-panel`
+The homepage introduces the full range of Patrik's work. Projects focuses on practical tools, interfaces and 3D modelling.
+
+- **Featured Work** opens with the 3D House Model and its [gallery](https://www.vonporat.com/gallery?category=3d-house). StatLab uses five interactive labs to explore statistics. Home Control Panel brings home devices together. DMAIC Companion guides improvement work.
+- **Broader Practice** adds context on DMAIC Companion, Home Control Panel and vonporat.com.
+- Three case studies are live at `/projects/statlab`, `/projects/home-control-panel` and `/projects/dmaic-companion`.
 
 ### Blog (`/blog`)
-Creative journal for reflections, behind-the-scenes work, and documentation across the active categories:
-- `Music`
-- `Visual Art`
-- `Making`
-- `Technology`
-- `Process`
-- `Personal`
-- `Projects`
+The journal covers reflections, work in progress and practical lessons. The filters come from Payload. On 2026-12-12 they included `Music`, `Visual Art`, `Making`, `Technology`, `Process`, `Personal`, `Projects`, `3D Modelling`, `Learning`.
 
 ### About (`/about`)
 Complete personal narrative connecting music, visual practice, digital systems, and process improvement:
@@ -157,7 +151,7 @@ Complete personal narrative connecting music, visual practice, digital systems, 
 Deliberately minimal link-exit page:
 - Laid out as a short personal note: reasons to write, a direct-line panel and a signature.
 - Direct primary email action targeting the configured `mailto:` destination, plus the visible, copyable address.
-- Verified external channels: LinkedIn, Threads, Instagram.
+- The direct-line panel links to LinkedIn, X and Instagram. Instagram and Threads appear on Home. The shared handle on Contact needs review.
 - Form-free layout without clutter or sales funnels.
 
 ## Selected Work philosophy
@@ -188,7 +182,7 @@ The site follows the conceptual journey:
 | Art | Approved & locked | Curated visual/physical craft sections and lightbox. |
 | Gallery | Approved & locked | CMS-driven photo albums and build progress. |
 | About | Approved & locked | Narrative, studio portrait, and verified core facts. |
-| Contact | Approved & locked | Email CTA, verified social channels, form-free. |
+| Contact | Approved & locked | Email, social links and a signature, with no form. |
 | Blog index | Under review | Redesigned journal layout implemented; pending final review. |
 | Blog articles | Outside review | Individual post route templates. |
 

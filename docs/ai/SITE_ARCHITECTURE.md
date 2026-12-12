@@ -1,6 +1,6 @@
 # vonporat.com — Site Architecture
 
-Last reviewed: 2026-10-22
+Public site reviewed on 2026-12-12.
 
 ## Purpose
 
@@ -63,16 +63,17 @@ Projects and Gallery are approved and active in public navigation.
 | Route | Visibility | Status | Content source | Responsibility |
 | --- | --- | --- | --- | --- |
 | `/` | Public | Approved & locked | Static composition + SiteSettings background + dynamic latest blog query | Position Patrik and orient visitors through the conceptual journey. |
-| `/projects` | Public | Approved & locked | Static composition | Present curated proof cards connecting creative work and systems thinking. |
-| `/projects/dmaic-companion` | Public | Approved | Static composition | Case study for the DMAIC Companion web app. |
-| `/projects/home-control-panel` | Public | Approved | Static composition | Case study for the Home Assistant control panel. |
+| `/projects` | Public | Approved & locked | Static composition | Present Featured Work, Broader Practice and Behind the Work. |
+| `/projects/statlab` | Public | Live | Static composition | Explore five interactive statistics labs through a case study. |
+| `/projects/home-control-panel` | Public | Approved | Static composition | Present a Home Assistant interface in daily use. |
+| `/projects/dmaic-companion` | Public | Approved | Static composition | Explain the guided DMAIC and Apollo RCA workflows. |
 | `/music` | Public | Approved & locked | Static composition | Present active music projects, verified discography, roles, and legacy bands. |
 | `/art` | Public | Approved & locked | Static composition + interactive client lightbox | Present curated visual and physical practice (graphite, tattoo, miniatures). |
 | `/gallery` | Public | Approved & locked | Payload CMS (`gallery-images`, `gallery-albums`, `gallery-categories`) with static fallback (`galleryData.js`) | Present photo albums and build progress in a gallery format. |
-| `/blog` | Public | Under review | Payload CMS (`posts` collection) | List published posts with category filters, dynamic lead entry, and text-led cards. |
+| `/blog` | Public | Under review | Payload CMS (`posts` and `categories`) | List published posts with category filters, dynamic lead entry and text cards. |
 | `/blog/[slug]` | Public (published) | Outside recent review | Payload CMS (`posts` collection) | Render individual published articles with rich text, media, and metadata. |
 | `/about` | Public | Approved & locked | Static composition | Connect music, visual craft, technology, and systems into one personal narrative. |
-| `/contact` | Public | Approved & locked | Static composition | Provide direct primary email action and verified external channels. |
+| `/contact` | Public | Approved & locked | Static composition | Provide an email action, a copyable address and links to LinkedIn, X and Instagram. |
 | `/admin` | Private | Operational | Payload CMS | Authenticate editors (password or Google sign-in) and manage collections, site settings, the Workbench drafting tool and the analytics dashboard. |
 | `/api/*` | Private | Operational | Route handlers | Draft preview (`/api/preview`, `/api/exit-preview`), Google OAuth (`/api/oauth/google`), Workbench AI drafting (`/api/workbench/*`). Disallowed in `robots`. |
 
@@ -102,30 +103,38 @@ Section breakdown:
 ## Page architecture
 
 ### Projects (`/projects`)
-Curated **Selected Work** showcase:
-- **Featured Work**:
-  - `Realmforged` (Active): music, worldbuilding, digital experience.
-  - `Ashwrithe` (In Development): dark extreme metal, atmosphere, visual identity.
-- **Broader Practice**:
-  - `DMAIC Companion` (Live · Invite only): guided Lean Six Sigma web app, with case study at `/projects/dmaic-companion`.
-  - `Home Control Panel` (In Development): Home Assistant control panel, with case study at `/projects/home-control-panel`.
-  - `vonporat.com` (Live): creative hub platform, Next.js, Payload CMS.
+The Featured Work carousel at `/projects#featured-work` links to four destinations.
+
+| Card | Destination | What visitors see |
+| --- | --- | --- |
+| 3D House Model | `/gallery?category=3d-house` | The digital model in the 3D House gallery |
+| StatLab | `/projects/statlab` | A statistics case study with examples from logistics and quality |
+| Home Control Panel | `/projects/home-control-panel` | A home interface used on phone and computer while development continues |
+| DMAIC Companion | `/projects/dmaic-companion` | A guided improvement tool available by invitation |
+
+Broader Practice covers DMAIC Companion, Home Control Panel and vonporat.com. Behind the Work links to About and the Journal. Home uses a separate six-card selection led by Realmforged and Ashwrithe.
 
 ### Music (`/music`)
 - **Current Projects**: `Realmforged` (Active) and `Ashwrithe` (In Development).
 - **Selected Releases**: *Through Ash and Light* (2025), *Echoes of Betrayal* (2025), *Spiritbound* (2025).
-- **Selected History**: Freternia (1998–2023) and Cromonic (2014–2017).
-- **Guitar timeline**: 35+ years of guitar work and composition.
+- **Bands & Contributions** describes Patrik's roles in Freternia and Cromonic. The introduction refers to more than three decades of music. About and the Music metadata give the 35+ years figure.
 
 ### Art (`/art`)
-Curated visual and physical practice with full-screen lightbox:
-- **Traditional Studies**: High-contrast graphite and charcoal studies (e.g. Eye Study).
-- **Tattoo Practice**: Reelskin synthetic practice (Skull & Flow, Mario shading).
-- **Physical Craft (Miniatures & 3D Prints)**: Painted resin busts (The Butcher, Conan).
-- AI-generated imagery is intentionally not shown.
+The page uses a lightbox and three linked sections in order.
+
+1. `#physical-craft` presents Leatherface Diorama, The Butcher Bust, Conan the Barbarian and Space Marine. Home links into this section via `#other-forms`. The build logs open Gallery albums.
+2. `#traditional-studies` shows Self-Portrait, Eye Study and Can Study.
+3. `#tattoo-practice` covers Skull & Flow Study and Mario Shading Practice.
+
+The page excludes AI-generated imagery.
 
 ### Gallery (`/gallery`)
-Photo gallery driven by Payload CMS (`gallery-categories`, `gallery-albums`, `gallery-images`), including build-progress albums such as Eddie the Trooper. `galleryData.js` provides static fallback data if the CMS is unavailable.
+Payload CMS supplies `gallery-categories`, `gallery-albums` and `gallery-images`. If the image query fails or returns no images, `galleryData.js` supplies the fallback collection.
+
+- Projects opens 3D House using `?category=3d-house`.
+- Art opens 3D Prints using `?category=3d-prints&album=` followed by `leatherface`, `eddie-the-trooper` or `darth-vader-diorama`.
+- Gallery accepts `category`, `album` and `photo`. The corresponding aliases are `collection`, `project` and `loupe`.
+- `/gallery` is publicly accessible and appears in `sitemap.xml`. Its robots metadata requests `noindex, nofollow`. The intended indexing policy is open in [PLANS.md](./PLANS.md#production-check).
 
 ### About (`/about`)
 Complete personal narrative connecting creative craft and analytical problem-solving:
@@ -142,13 +151,13 @@ Deliberately minimal page laid out as a short personal note:
 - **Hero**: `CONTACT` / `Start a conversation.`
 - **Introductory copy**: personal and direct.
 - **Reasons to write**: Creative collaborations, Music & visual art, Systems & process work.
-- **Direct line panel**: Send an Email button (configured `mailto:`), the visible address with a copy button, LinkedIn, Threads and Instagram with the shared handle.
+- **Direct line panel** provides the email action, copyable address and links to LinkedIn, X and Instagram. The shared label differs from the X handle.
 - **Sign-off**: Patrik's signature.
 - **No contact form**: Intentionally form-free.
 
 ### Blog (`/blog` & `/blog/[slug]`)
 Primary CMS-driven journal:
-- **Active Categories** (`categories` collection): `Music`, `Visual Art`, `Making`, `Technology`, `Process`, `Personal`, `Projects`.
+- **Categories** come from `categories`. The public filters on 2026-12-12 were `Music`, `Visual Art`, `Making`, `Technology`, `Process`, `Personal`, `Projects`, `3D Modelling`, `Learning`. `All` clears the filter.
 - **Listing**: Lead entry (`LATEST NOTE`), dynamic category archive headings, and text-led fallback cards for posts without images.
 - **Publishing boundary**: Only published posts are publicly rendered; drafts remain protected.
 
@@ -162,8 +171,8 @@ Primary CMS-driven journal:
 | Homepage background | Payload CMS | `site-settings` global | Selected in admin; `?theme=` overrides for preview. |
 | Blog media | Payload CMS | Configured storage | Uploaded via Payload admin. |
 | Project logos and static imagery | Repository | `public/images/` | Optimized WebP/AVIF/SVG assets. |
-| Site metadata | Repository | Next.js Metadata API | Route-specific titles, descriptions, and canonicals. |
-| Social/contact channels | Repository | `src/components/ContactLinks.js` | Email CTA and copyable address, plus LinkedIn, Threads and Instagram. |
+| Site metadata | Repository and Payload | Next.js Metadata API | Static routes define their metadata in code. Post SEO fields can override the title, description, image and canonical URL. |
+| Contact and social links | Repository | `src/components/ContactLinks.js`, homepage and public layout | Contact links to LinkedIn, X and Instagram. Home links to Instagram and Threads. The Person JSON-LD still includes Threads. |
 | Secrets and credentials | Environment | Local `.env` / Vercel Environment Variables | Never tracked in Git or Markdown. |
 
 ## CMS boundary
@@ -266,11 +275,12 @@ Before changing a route, identify:
 
 ## External services and destinations
 
-The site links to verified destinations:
-- Streaming & Music: Spotify, YouTube, Bandcamp, Patreon
-- Social & Professional: Instagram, Threads, LinkedIn
-- Tools: DMAIC Companion (`dmaic.vonporat.com`, invite only)
-- Project hubs: Realmforged (`realmforgedofficial.com`), Ashwrithe (`ashwrithe.com`)
+The public pages and structured data use different destinations.
+
+- Music links to Spotify, the Realmforged and Ashwrithe sites, and the Freternia site.
+- Home links to Instagram and Threads. Contact links to LinkedIn, X and Instagram. The Person JSON-LD also references YouTube, Bandcamp and Patreon.
+- DMAIC Companion is available by invitation at `dmaic.vonporat.com`.
+- Realmforged and Ashwrithe have their own sites at `realmforgedofficial.com` and `ashwrithe.com`.
 
 These remain external systems. The personal site links to them without duplicating their full internal functionality.
 

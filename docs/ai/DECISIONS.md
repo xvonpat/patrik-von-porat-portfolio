@@ -1,8 +1,10 @@
 # vonporat.com — Decision Log
 
-Last reviewed: 2026-10-17
+Public site reviewed on 2026-12-12.
 
 ## Purpose
+
+The dated [production check](./PLANS.md#production-check) records current behavior and open defects. Historical entries below retain their original scope. Where a later implementation changed part of an entry, the status identifies which part still applies. Published changes alone do not establish new approvals.
 
 This document records durable decisions for vonporat.com so they are not reopened during unrelated work.
 
@@ -64,8 +66,9 @@ The site needs to connect music, visual craft, technology, writing, and process 
 
 ## D-002 — Public navigation order
 
-**Status:** Active  
-**Decision date:** Updated 2026-08-25
+**Status:** Active. The menu now includes Gallery.
+
+**Decision date:** Updated 2026-08-25. Public order checked 2026-12-12.
 
 ### Decision
 
@@ -75,9 +78,10 @@ The current implemented public navigation order (in `src/components/Navbar.js`) 
 2. **Projects** (`/projects`)
 3. **Music** (`/music`)
 4. **Art** (`/art`)
-5. **Blog** (`/blog`)
-6. **About** (`/about`)
-7. **Contact** (`/contact`)
+5. **Gallery** (`/gallery`)
+6. **Blog** (`/blog`)
+7. **About** (`/about`)
+8. **Contact** (`/contact`)
 
 ### Rationale
 
@@ -178,12 +182,13 @@ The voice is personal, specific, calm, confident, thoughtful, readable, and grou
 
 ## D-008 — Homepage information hierarchy
 
-**Status:** Active  
+**Status:** Superseded for section order and card selection. See D-033 and the [current homepage structure](./SITE_ARCHITECTURE.md#homepage-architecture).
+
 **Decision date:** Updated 2026-08-25
 
-### Decision
+### Original decision (August 2026)
 
-The approved homepage information hierarchy follows the conceptual journey:
+The August homepage followed this order.
 **Why → Expressions → How → Proof → Now → Journal → Contact**
 
 1. Hero with concise positioning
@@ -294,14 +299,15 @@ AI-assisted work is described honestly and proportionately alongside traditional
 
 ## D-018 — Projects approved for public navigation
 
-**Status:** Active  
+**Status:** Active for public visibility. The original card list below is historical. The current [Projects page](https://www.vonporat.com/projects) features 3D House Model, StatLab, Home Control Panel and DMAIC Companion.
+
 **Decision date:** 2026-08-25
 
 ### Decision
 
 The `/projects` route is approved, locked, and active in public navigation.
 
-### Rationale
+### Original rationale (August 2026)
 
 The curated proof card set (`Realmforged`, `Ashwrithe`, `Visual Practice`, `vonporat.com`, `Systems & Improvement`) was completed with verified evidence, roles, and destinations.
 
@@ -309,10 +315,11 @@ The curated proof card set (`Realmforged`, `Ashwrithe`, `Visual Practice`, `vonp
 
 ## D-019 — Editorial site hierarchy and homepage structure
 
-**Status:** Active  
+**Status:** Active for the four-stage process. D-033 supersedes the earlier order.
+
 **Decision date:** 2026-08-25
 
-The site follows the conceptual journey `Why → Expressions → How → Proof → Now → Journal → Contact`. The homepage uses a concise 4-stage process (`Observe → Structure → Create → Refine`) rather than a heavy Creative Operating System or tool-stack feature.
+The August structure put proof after the process. The live order is `Why → Proof → Expressions → How → Now → Journal → Contact`. The homepage retains `Observe → Structure → Create → Refine`.
 
 ---
 
@@ -336,7 +343,8 @@ Page redesigns are executed, verified across standard responsive viewports with 
 
 ## D-022 — About page Background composition with authentic portrait
 
-**Status:** Active  
+**Status:** Superseded by D-034. The portrait now sits in the About hero.
+
 **Decision date:** 2026-08-25
 
 The About page Background section uses a spacious 2-column desktop composition (narrative + authentic studio portrait) with a horizontal Core Facts band underneath (`Sweden`, `35+ years`, `Lean Six Sigma Green Belt`, `Realmforged & Ashwrithe`).
@@ -345,10 +353,11 @@ The About page Background section uses a spacious 2-column desktop composition (
 
 ## D-023 — Contact page is email-led and form-free
 
-**Status:** Active  
+**Status:** Active for email-led, form-free contact. The six-channel list below is historical. See D-034 and the [production check](./PLANS.md#production-check).
+
 **Decision date:** 2026-08-25
 
-The Contact page provides one primary email action targeting the configured `mailto:` destination and 6 verified external channels (Spotify, YouTube, Instagram, Patreon, Bandcamp, LinkedIn). No contact form, newsletter signup, or booking widget is used.
+The August Contact page provided one primary email action targeting the configured `mailto:` destination and six external channels (Spotify, YouTube, Instagram, Patreon, Bandcamp, LinkedIn). No contact form, newsletter signup, or booking widget is used.
 
 ---
 
@@ -372,31 +381,27 @@ Responsive typography must use natural, content-aware wrapping (`text-pretty`, a
 
 ## D-026 — Global consistency audit and footer tagline review
 
-**Status:** Under review  
+**Status:** Under review for cross-page consistency. D-033 resolved the footer wording.
+
 **Decision date:** 2026-08-25
 
-### Decision
-
-A comprehensive global consistency audit is pending. The current footer tagline:
-`GUITARIST · ARTIST · OPTIMIZER`
-is flagged for review to determine whether it should be aligned with the canonical positioning:
-`Guitarist · Visual Artist · Systems-Minded Creator`.
-No code changes are to be made until explicitly directed.
+The original review flagged `GUITARIST · ARTIST · OPTIMIZER`. On 2026-10-20 the footer changed to `Guitarist · Visual Artist · Systems-Minded Creator`. The same wording appeared across all 29 pages checked on 2026-12-12. Responsive navigation and typography checks remain open.
 
 ---
 
 ## D-027 — Interactive 3D Digital Sculpture Background Engine
 
-**Status:** Active  
+**Status:** Active for the background engine. D-031 supersedes the original theme selection.
+
 **Decision date:** 2026-10-17
 
 ### Decision
 
-The homepage hero incorporates a non-intrusive interactive 3D WebGL background (`DigitalSculpture`), supporting selectable themes with **Digital Eclipse** (`digital-eclipse`) as the primary default, alongside **Contour Flow** (`contour-flow`) and **Alpine Landscape** (`alpine-landscape`).
+The homepage uses `DigitalSculpture` behind the hero. The initial selection included Digital Eclipse, Contour Flow and Alpine Landscape. Both Eclipse variants were later removed. The current default is Harmonic Nexus. The public homepage supplied Obsidian Shard on 2026-12-12.
 
 ### Rationale
 
-The background reinforces the site's identity—creative instinct given digital structure—through live mathematical forms without competing with the typography. Dynamic idle loading (`requestIdleCallback`), visibility pausing, and mobile frame-rate caps ensure zero impact on page load speed or reading performance.
+Live mathematical forms support the connection between music and digital work. Idle loading, visibility pausing and frame-rate caps limit rendering cost. Performance on mobile hardware still needs measurement.
 
 ---
 
@@ -407,7 +412,7 @@ The background reinforces the site's identity—creative instinct given digital 
 
 ### Decision
 
-Background theme selection is governed by a Payload CMS Global (`SiteSettings`, field `backgroundTheme`), stored in PostgreSQL and switchable directly from the Payload Admin Dashboard via an interactive card with 1-click thumbnail controls.
+The Payload global `site-settings` (`SiteSettings`) stores `homepageBackground` in PostgreSQL. The admin dashboard provides thumbnail controls for changing the selection.
 
 ### Rationale
 
@@ -503,7 +508,7 @@ In the same pass: footer tagline aligned with the canonical positioning, Current
 
 About moved from repeated centred sections to an editorial rhythm: split hero with the portrait, Core Facts band, sticky background heading, a large pull quote, a "Same hands, different materials" triptych, a How I Work matrix with concrete examples, linked capability cards and a merged closing. Existing copy and facts were kept; duplicate headings were removed.
 
-Contact became a short personal note: reasons to write, a direct-line panel (email CTA, visible address with a Copy button for visitors without a mail app, LinkedIn, Threads, Instagram) and Patrik's signature. It stays email-led and form-free. A domain email address and a stated reply time were proposed but not adopted.
+Contact became a short personal note with an email action, a visible address, a Copy button, social links and Patrik's signature. The October version used LinkedIn, Threads and Instagram. On 2026-12-12 Contact linked to LinkedIn, X and Instagram. The account label still needs review. The page remains form-free. A domain email address and a stated reply time were proposed but not adopted.
 
 ---
 
@@ -522,7 +527,7 @@ The 2026-10-22 audit also added `/gallery` to the sitemap, aligned the site desc
 
 ## D-036 — Aurora favicon, gradient monogram and glow-free navigation
 
-**Status:** Implemented locally
+**Status:** Implemented. The public homepage referenced the favicon and manifest on 2026-12-12. Interactive states were outside that check.
 
 **Decision date:** 2026-10-25
 
@@ -534,7 +539,7 @@ The navbar monogram now uses the same gradient. The aurora glow behind the monog
 
 ## D-037 — Ferrofluid Pickup background theme added
 
-**Status:** Implemented locally (prototype quality)
+**Status:** Theme identifier present in production resources on 2026-12-12. Prototype interaction and performance checks remain open.
 
 **Decision date:** 2026-11-16
 
@@ -544,13 +549,13 @@ The theme shows a pool of gloss-black magnetic fluid over the six pole pieces of
 
 The additive enum migration `20261116_120000_add_ferrofluid_pickup` was applied with explicit user approval.
 
-Open points: the mobile layout, performance on weaker GPUs and the pointer magnet have not been verified. The theme should not be activated on the public site until the code is deployed and these are checked.
+Mobile layout, performance on weaker GPUs and the pointer magnet still need verification before public activation.
 
 ---
 
 ## D-038 — Obsidian Shard background theme added
 
-**Status:** Implemented locally (prototype quality)
+**Status:** The public homepage supplied `obsidian-shard` on 2026-12-12. Mobile layout and GPU performance checks remain open.
 
 **Decision date:** 2026-11-17
 
@@ -561,4 +566,3 @@ The theme shows one tall piece of black volcanic glass beside the hero text, tur
 The additive enum migration `20261117_120000_add_obsidian_shard` was applied at the user's request to make the theme selectable.
 
 Open points: the mobile layout and performance on weaker GPUs have not been verified, and the conchoidal ripples on the fracture faces are barely visible.
-

@@ -57,6 +57,8 @@ Do not rewrite an entire page or system when a focused change will solve the pro
 
 ## Current approved website status
 
+The following descriptions reflect the public site on 2026-12-12. Preserve existing approvals. A deployment alone does not establish approval for a later change. See [PLANS.md](./docs/ai/PLANS.md) for open issues and the scope of the production check.
+
 | Area | Current status | Definition |
 | --- | --- | --- |
 | Home | Approved and locked | Structure, copy, and composition locked. Preserve during unrelated work. |
@@ -65,10 +67,10 @@ Do not rewrite an entire page or system when a focused change will solve the pro
 | Art | Approved and locked | Curated visual-practice sections and lightbox locked. |
 | Gallery | Approved and locked | CMS-driven photo gallery (albums and categories) with a static fallback. |
 | About | Approved and locked | Editorial layout, studio portrait, core facts and process matrix locked. |
-| Contact | Approved and locked | Email-led, form-free personal-note layout and verified channels locked. |
+| Contact | Approved and locked | Email-led, form-free personal note. The X handle needs review. |
 | Blog index | Under review | Redesigned journal layout implemented; pending final user review. |
 | Individual blog articles | Outside scope | Individual post route templates outside recent index redesign. |
-| Global consistency audit | Pending | Cross-page alignment, typography, and footer review pending. |
+| Global consistency audit | In progress | Navigation order and footer text match across the 29 pages checked. Responsive behavior and typography still need review. |
 | Final QA & performance audit | Pending | Full site-wide accessibility, SEO, and performance audit pending. |
 
 “Locked” means future unrelated work must preserve the approved structure, copy, and composition. It does not prohibit explicitly requested changes.
@@ -108,33 +110,37 @@ Avoid repeating biography across multiple sections. Avoid restoring large tool-s
 
 ### Projects (`/projects`)
 
-Projects is a curated **Selected Work** showcase connecting creative output with systems thinking.
+The Projects page features tools, interfaces and 3D models. The homepage has a separate six-card selection. Keep the two selections independent.
 
-Current project set:
-- **Featured Work**: `Realmforged` (Active), `Ashwrithe` (In Development)
-- **Broader Practice**: `DMAIC Companion` (Live · Invite only), `Home Control Panel` (In Development), `vonporat.com` (Live)
-- **Case studies**: `/projects/dmaic-companion` and `/projects/home-control-panel`
+- **Featured Work** shows `3D House Model`, `StatLab`, `Home Control Panel` and `DMAIC Companion` in that order.
+- **3D House Model** opens `/gallery?category=3d-house`. The three case studies use `/projects/statlab`, `/projects/home-control-panel` and `/projects/dmaic-companion`.
+- **Broader Practice** covers `DMAIC Companion` (live by invitation), `Home Control Panel` (in daily use and under development) and `vonporat.com` (live).
 
-Each card must answer: What is it? Why does it exist? What was Patrik's role? What is the proof/current state? Where can the visitor continue? Do not use invented results, fake metrics, or generic placeholder case studies.
+Each card must explain the project's purpose, Patrik's role, the evidence or current state and where visitors can learn more. Do not use invented results, fake metrics, or generic placeholder case studies.
 
 ### Music (`/music`)
 
 - Prioritize active projects: **Realmforged** (Active) and **Ashwrithe** (In Development).
-- Present **Freternia** (1998–2023) and **Cromonic** (2014–2017) as selected legacy work.
-- Make Patrik's role, guitar history (35+ years), and current state clear.
-- Use real listening destinations (Spotify, Bandcamp) and official project sites.
+- **Bands & Contributions** covers Freternia and Cromonic. The historical dates are 1998–2023 and 2014–2017 respectively. The live cards describe roles without listing dates.
+- The introduction describes more than three decades of music. About and the Music metadata give the more precise 35+ years.
+- Use real listening destinations and official project sites. The live Music page links to Spotify and the project or band sites.
 - Keep Realmforged and Ashwrithe visual and verbal identities distinct.
 
 ### Art (`/art`)
 
-Curated visual and physical practice:
-- Traditional Studies (Graphite and charcoal)
-- Tattoo Practice (Reelskin studies and linework/shading)
-- Physical Craft: Miniatures & 3D Prints (Resin printing, acrylic painting)
+The page presents the work in this order.
+
+1. **Physical Craft** leads with Leatherface Diorama, The Butcher Bust, Conan the Barbarian and Space Marine. Build logs link to Gallery albums.
+2. **Traditional Studies** shows Self-Portrait, Eye Study and Can Study.
+3. **Tattoo Practice** shows Skull & Flow Study and Mario Shading Practice on synthetic skin.
 
 AI-generated imagery is intentionally not shown on the site.
 
 Prefer a curated selection over a complete archive. Each image must have descriptive alt text, title, medium, and concise caption.
+
+### Gallery (`/gallery`)
+
+The CMS supplies categories, albums and images. Preserve direct links such as `/gallery?category=3d-house` and `/gallery?category=3d-prints&album=leatherface`. Public visibility and search indexing are separate. See [PLANS.md](./docs/ai/PLANS.md) for the open indexing question.
 
 ### About (`/about`)
 
@@ -155,14 +161,14 @@ Deliberately minimal page laid out as a short personal note:
 - **Hero**: `CONTACT` / `Start a conversation.`
 - **Introductory copy**: Personal and direct.
 - **Reasons to write**: Creative collaborations, Music & visual art, Systems & process work.
-- **Direct line panel**: Send an Email button targeting the configured `mailto:` destination, the visible address with a copy button, and the elsewhere channels (LinkedIn, Threads, Instagram) with the shared handle.
+- **Direct line panel** includes the email action, copyable address, LinkedIn, X and Instagram. The X link uses `@patvonp` while the panel claims `@patrikvonporat` on every channel. Treat this as unresolved. Home still links to Threads.
 - **Sign-off**: Patrik's signature.
 - **No contact form**: Do not add forms, fields, Calendly, or booking widgets.
 
 ### Blog (`/blog` & `/blog/[slug]`)
 
 Personal editorial journal:
-- **Active Categories** (`categories` collection): `Music`, `Visual Art`, `Making`, `Technology`, `Process`, `Personal`, `Projects`.
+- **Category filters** come from Payload. On 2026-12-12 the journal listed `Music`, `Visual Art`, `Making`, `Technology`, `Process`, `Personal`, `Projects`, `3D Modelling`, `Learning`. `All` resets the filter.
 - **Listing**: Lead entry (`LATEST NOTE`), dynamic category archive headings, text-led card fallbacks for posts without images.
 - **Publishing boundary**: Only published posts are public; draft content remains strictly protected.
 - Status: Blog index is under review; individual article routes remain outside recent redesign.
@@ -220,7 +226,7 @@ Realmforged and Ashwrithe have independent identities. Do not transfer Ashwrithe
 
 - **Blog** is the primary CMS-driven section.
 - **Gallery** is CMS-driven (`gallery-images`, `gallery-albums`, `gallery-categories`) with static fallback data.
-- **Site Settings** global selects the homepage background theme.
+- **Site Settings** selects the homepage background through `homepageBackground`. Harmonic Nexus is the default. The public homepage supplied Obsidian Shard on 2026-12-12. Liquid Glass is separate local work with no confirmed production release.
 - **Home, Music, Art, Projects, About, Contact** remain static by default.
 - Do not create dual ownership of content between code and CMS without an explicit synchronization plan.
 - Preserve draft/published behavior and do not expose draft content.

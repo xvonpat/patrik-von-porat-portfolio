@@ -1,6 +1,6 @@
 # vonporat.com — Content Guide
 
-Last reviewed: 2026-10-22
+Public site reviewed on 2026-12-12.
 
 ## Purpose
 
@@ -97,7 +97,9 @@ Useful recurring concepts:
 - **Ashwrithe**: Dark extreme metal with cold, ritualistic atmosphere.
 - Do not transfer Ashwrithe's ritual lore or Realmforged's fantasy copy into general personal-site writing.
 
-## Approved page copy & structure
+## Page copy and structure
+
+These examples describe the public pages on 2026-12-12. [AGENTS.md](../../AGENTS.md) records the approval status of each page. For known copy and metadata issues, see [PLANS.md](./PLANS.md#production-check).
 
 ### Home (`/`) — Approved & Locked
 
@@ -119,36 +121,41 @@ Useful recurring concepts:
 
 ### Projects (`/projects`) — Approved & Public
 
-Curated **Selected Work** showcase:
-- **Featured**:
-  - `Realmforged` (Active): *“A cinematic power metal project developed across music, dark-fantasy storytelling, visual direction, release design and a dedicated digital home.”*
-  - `Ashwrithe` (In Development): *“An evolving dark extreme metal project built through sound, restraint, ritual atmosphere and a deliberately controlled visual identity.”*
-- **Broader Practice**:
-  - `DMAIC Companion` (Live · Invite only): *“A local-first, guided web app for Lean Six Sigma improvement work.”* Case study at `/projects/dmaic-companion`.
-  - `Home Control Panel` (In Development): *“A wall-mounted control panel for the whole house.”* Case study at `/projects/home-control-panel`.
-  - `vonporat.com` (Live): *“A personal creative hub designed to connect music, visual practice, writing and systems thinking within one coherent identity.”*
-- Case studies never name Patrik's employer and never link to private repositories.
+The four Featured Work cards introduce tools and 3D modelling. The music projects still lead the homepage carousel and Music.
+
+1. **3D House Model** shows how floor plans became a digital model of the house. The card opens `/gallery?category=3d-house`.
+2. **StatLab** explores everyday statistics through five interactive labs. The case study at `/projects/statlab` uses examples from logistics and quality work.
+3. **Home Control Panel** brings devices together by room. Patrik uses it daily on a phone and computer while development continues. The wall-mounted tablet is planned. See `/projects/home-control-panel`.
+4. **DMAIC Companion** guides Lean Six Sigma and Apollo root cause analysis. It is live by invitation. See `/projects/dmaic-companion`.
+
+**Broader Practice** covers DMAIC Companion, Home Control Panel and vonporat.com. Each entry describes Patrik's role, the technology and evidence of use.
+
+**Behind the Work** closes with links to About and the Journal.
+
+Keep the employer name and links to private repositories out of all case studies.
 
 ### Music (`/music`) — Approved & Locked
 
-- **Intro**: *“Music has been the constant for more than 35 years.”*
-- **Current Projects**:
-  - `Realmforged` (Cinematic Power Metal · Active): Songwriting, guitars, orchestration, release design.
-  - `Ashwrithe` (Dark Extreme Metal · In Development): Concept, guitars, co-composition, ritual atmosphere.
+- The heading reads *“Music has been the constant.”* The introduction describes more than three decades of writing and recording heavy music. About and the Music metadata retain the 35+ years figure.
+- **Realmforged** is active. Patrik is the founder and songwriter and contributes guitars, bass, keyboards, programming and arrangement. Released music is available and an album is in development.
+- **Ashwrithe** is in development. Patrik's roles cover concept, guitars, co-composition and arrangement.
 - **Selected Releases**:
   - *Through Ash and Light* (Single · 2025 · feat. Mio Jäger)
   - *Echoes of Betrayal* (Single · 2025)
   - *Spiritbound* (Single · 2025 · feat. Alicke Kostopoulou)
-- **Selected History**: Freternia (1998–2023) and Cromonic (2014–2017).
+- **Bands & Contributions** describes Patrik's role as guitarist and co-founder in Freternia and guitarist in Cromonic. The cards omit dates.
 
 ### Art (`/art`) — Approved & Locked
 
 - **Intro**: *“Learning through material and repetition.”*
-- **Sections**:
-  - `Traditional Studies`: Graphite eye studies and charcoal value control.
-  - `Tattoo Practice`: Reelskin practice skin studies (Skull & Flow, Mario shading).
-  - `Physical Craft` (`Dimensional form and surface.`): painted resin figures (The Butcher bust, Conan).
+- **Physical Craft** opens with *“Dimensional form, colour and surface wear.”* The work includes Leatherface Diorama, The Butcher Bust, Conan the Barbarian and Space Marine. The build logs mark Leatherface as completed and Eddie the Trooper and Darth Vader Diorama as in progress.
+- **Traditional Studies** shows Self-Portrait, Eye Study and Can Study.
+- **Tattoo Practice** shows Skull & Flow Study and Mario Shading Practice. Describe both as synthetic-skin studies.
 - AI-generated imagery is not shown on the site.
+
+### Gallery (`/gallery`)
+
+Use the category and album names from Payload. Art links to specific build logs in 3D Prints. The house model on Projects links to 3D House. The gallery also includes Summer 2026. Image counts change as work is added.
 
 ### About (`/about`) — Approved & Locked
 
@@ -166,15 +173,17 @@ Curated **Selected Work** showcase:
 - **Hero**: `CONTACT` / `Start a conversation.`
 - **Body**: *“If something here connects with you, whether it’s the music, the visual work, the digital systems or the process behind them, send me an email. That’s the best place to start. You can also follow what I’m working on through the channels below.”*
 - **Reasons to write**: `Creative collaborations`, `Music & visual art`, `Systems & process work`.
-- **Direct line**: Send an Email button (configured `mailto:`), the visible address with `Copy`, LinkedIn, Threads, Instagram, and `@patrikvonporat on every channel`.
+- **Direct line** includes the email button, visible copyable address and links to LinkedIn, X and Instagram. The current line claiming `@patrikvonporat` on all channels conflicts with the X destination `@patvonp`. Confirm the intended account before reusing that line. Home still links to Threads.
 - **Sign-off**: signature and `Patrik von Porat · Sweden`.
 - **No contact form**.
 
-### Blog (`/blog`) — Under Review
+### Journal filters and articles
+
+The `/blog` index is under review.
 
 - **Hero**: `JOURNAL` / `Notes from the work as it develops.`
-- **Active Categories**: `Music`, `Visual Art`, `Making`, `Technology`, `Process`, `Personal`, `Projects`.
-- **Post titles**: `<Post title> | Journal | Patrik von Porat`; article navigation uses `Back to Journal` and `All Notes`.
+- **Category filters** come from Payload. On 2026-12-12 the options after `All` were `Music`, `Visual Art`, `Making`, `Technology`, `Process`, `Personal`, `Projects`, `3D Modelling`, `Learning`.
+- **Post titles** follow `<Post title> | Journal | Patrik von Porat`. Each article links back to the journal. Adjacent cards use `Read Chronicle`. The archive card uses `All Notes` when there is no adjacent article in that direction.
 - **Lead Entry**: Dynamic `LATEST NOTE`.
 - **Archive**: Dynamic archive headings (`Latest notes.` or `[Category] notes.`) and text-led cards for posts without images.
 
@@ -199,9 +208,9 @@ Curated **Selected Work** showcase:
 ## SEO and metadata copy
 
 - **Page titles**: Clear and specific (e.g. `Selected Work | Patrik von Porat`, `About | Patrik von Porat`).
-- **Meta descriptions**: Natural, informative summaries (150–160 chars) accurately reflecting page content.
+- **Meta descriptions** should reflect the page accurately. Aim for 150–160 characters where natural. The [quality checklist](./QUALITY_STANDARDS.md#content-quality) accepts 120–160.
 - **Open Graph**: Consistent title and description with dedicated social preview images.
-- **Slugs**: Short, lowercase, hyphenated strings (`/blog/creating-the-ashwrithe-logo`).
+- **Slugs** should be short, lowercase and hyphenated. After renaming a post, check its canonical URL against the published path, for example `/blog/building-dmaic-companion`.
 - **Alt text**: Descriptive alternative text for content images; empty alt (`alt=""`) for purely decorative images.
 
 ## Terminology and official spellings

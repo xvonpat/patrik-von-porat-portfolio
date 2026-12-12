@@ -1,6 +1,6 @@
 # vonporat.com — Quality Standards
 
-Last reviewed: 2026-10-22
+Public site reviewed on 2026-12-12.
 
 ## Purpose
 
@@ -174,26 +174,27 @@ Visual verification is risk-based (see `AGENTS.md`):
 
 ### Projects (`/projects`) — Approved & Locked
 - [ ] Publicly visible in navigation (`Navbar.js`).
-- [ ] Featured Work: `Realmforged` (Active) and `Ashwrithe` (In Development).
+- [ ] Featured Work shows `3D House Model`, `StatLab`, `Home Control Panel` and `DMAIC Companion` in order. The house model opens `/gallery?category=3d-house`.
 - [ ] Broader Practice: `DMAIC Companion`, `Home Control Panel`, `vonporat.com`.
-- [ ] Case studies (`/projects/dmaic-companion`, `/projects/home-control-panel`) load, are in the sitemap, and work at phone width.
+- [ ] The three case studies at `/projects/statlab`, `/projects/home-control-panel` and `/projects/dmaic-companion` load, appear in the sitemap and work at phone width. Check the shared image viewer on StatLab and Home Control Panel.
 - [ ] Proof cards state purpose, role, evidence, and valid destination.
 - [ ] No invented case studies or placeholder metrics; no employer name; no private repository links.
 
 ### Music (`/music`) — Approved & Locked
 - [ ] Realmforged and Ashwrithe receive active priority.
 - [ ] Verified releases (*Through Ash and Light*, *Echoes of Betrayal*, *Spiritbound*) have working links.
-- [ ] Legacy bands (*Freternia*, *Cromonic*) presented as selected history.
-- [ ] Patrik's role and 35+ years guitar timeline are clear.
+- [ ] Bands & Contributions identifies Patrik's roles in Freternia and Cromonic.
+- [ ] The introduction's reference to more than three decades is consistent with the 35+ years stated on About and in Music metadata.
 
 ### Art (`/art`) — Approved & Locked
-- [ ] Curated showcases: Traditional Studies, Tattoo Practice, Physical Craft (Miniatures & 3D Prints). No AI-generated imagery.
+- [ ] Physical Craft appears first, followed by Traditional Studies and Tattoo Practice. The gallery links open the Leatherface, Eddie the Trooper and Darth Vader Diorama albums. No AI-generated imagery.
 - [ ] Synthetic skin practice pieces identified honestly.
 - [ ] Interactive lightbox modal functions with zoom, captions, and keyboard navigation.
 
 ### Gallery (`/gallery`) — Approved & Locked
 - [ ] Albums and images load from Payload CMS; the static fallback renders if the CMS is unavailable.
-- [ ] Listed in `sitemap.xml`.
+- [ ] Category and album links retain their selections when opened directly. Check orientation filters, grid controls and slideshow.
+- [ ] Verify the sitemap entry against the intended indexing policy. The [production check](./PLANS.md#production-check) found a conflict between sitemap inclusion and `noindex, nofollow`.
 
 ### About (`/about`) — Approved & Locked
 - [ ] Editorial hero with the studio portrait beside the heading (under it on mobile); no hero buttons.
@@ -203,13 +204,15 @@ Visual verification is risk-based (see `AGENTS.md`):
 
 ### Contact (`/contact`) — Approved & Locked
 - [ ] Email-led: Send an Email CTA (configured `mailto:`) with comfortable touch target, plus the visible address and a working Copy button.
-- [ ] Three verified channels: LinkedIn, Threads, Instagram (fit on one row inside the panel at every viewport).
+- [ ] LinkedIn, X and Instagram fit on a single row at the target widths. Verify the destination handles against the label. The X handle discrepancy remains open. Check Home's Threads link separately.
 - [ ] Reasons to write and signature present; email comes before the reasons on mobile.
 - [ ] Form-free layout without fields or booking widgets.
 
-### Blog (`/blog` & `/blog/[slug]`) — Under Review
+### Blog (`/blog` and `/blog/[slug]`)
+
+The index awaits approval. Individual article templates fall outside that design review. The following publication checks cover both.
 - [ ] Journal listing with `JOURNAL` eyebrow, category filters, and dynamic `LATEST NOTE`.
-- [ ] Active categories: `Music`, `Visual Art`, `Making`, `Technology`, `Process`, `Personal`, `Projects`.
+- [ ] Filters reflect the CMS categories. The 2026-12-12 list was `Music`, `Visual Art`, `Making`, `Technology`, `Process`, `Personal`, `Projects`, `3D Modelling`, `Learning`. `All` clears the filter.
 - [ ] Post titles follow `<Title> | Journal | Patrik von Porat`; each article has exactly one `<h1>` (body headings start at H2).
 - [ ] Clean text-led card fallbacks for posts without featured images.
 - [ ] Published/draft boundary intact (draft posts never exposed publicly).
@@ -232,9 +235,9 @@ Visual verification is risk-based (see `AGENTS.md`):
 ## SEO quality
 
 - Page titles and meta descriptions are unique, accurate, and concise.
-- Canonical URLs match the public route (`https://vonporat.com/...`).
+- Canonical URLs resolve to the intended published page. Compare the host, path, final HTTP status and Open Graph URL, especially after slug changes.
 - Open Graph tags and social preview images resolve properly.
-- Sitemaps include published routes and exclude private/admin endpoints.
+- Compare all published, indexable routes with the sitemap, including posts beyond the first page of results. Exclude private and administrative routes. See [PLANS.md](./PLANS.md#production-check) for the open discrepancies.
 
 ## Performance quality
 
