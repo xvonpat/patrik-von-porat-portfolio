@@ -23,32 +23,38 @@ export const SiteSettings: GlobalConfig = {
           value: 'harmonic-nexus',
         },
         {
-          label: 'Ferrofluid Pickup (Magnetic Fluid over Six Pole Pieces)',
-          value: 'ferrofluid-pickup',
+          label: 'The Unfinished (Marble, Wire and Dust)',
+          value: 'the-unfinished',
+        },
+        {
+          label: 'The Butcher (Painted Resin and Copper)',
+          value: 'the-butcher',
+        },
+        {
+          label: 'Obsidian Monolith (Fractured Volcanic Glass)',
+          value: 'obsidian-monolith',
         },
         {
           label: 'Obsidian Shard (Volcanic Glass)',
           value: 'obsidian-shard',
         },
         {
-          label: 'Chladni Plate (Sand Settling into Vibration Patterns)',
-          value: 'chladni-plate',
-        },
-        {
-          label: 'Ink in Water (Ink Drops Blooming in Still Water — Fluid Simulation)',
-          value: 'ink-in-water',
-        },
-        {
           label: 'Contour Flow (S-Valley River & Rolling Ridges — Option B)',
           value: 'contour-flow',
-        },
-        {
-          label: 'Topographic Landscape (Alpine Peaks & Arêtes — Option A)',
-          value: 'alpine-landscape',
         },
       ],
       admin: {
         description: 'Select the interactive 3D background theme displayed on the homepage hero.',
+      },
+    },
+    {
+      name: 'enableLiquidGlass',
+      label: 'Enable Liquid Glass UI (Obsidian Noir)',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        description:
+          'Activate WebGL2 refracting Liquid Glass surfaces in Obsidian Noir styling across cards, navigation, and buttons. Disable to use the standard smoked-glass CSS styling.',
       },
     },
   ],

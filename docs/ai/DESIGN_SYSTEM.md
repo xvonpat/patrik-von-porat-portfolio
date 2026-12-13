@@ -83,14 +83,16 @@ Perceived speed, immediate response, and minimal layout shift are essential to a
 
 ## Background and atmosphere
 
-The homepage uses `DigitalSculpture` as its WebGL backdrop. Harmonic Nexus is the default in the code. On 2026-12-12 the public homepage supplied Obsidian Shard as the selected theme.
+The homepage uses `DigitalSculpture` as its WebGL backdrop. Harmonic Nexus is the default in the code. The Unfinished was selected in the connected database when The Butcher was added on 2026-12-13.
 - **Harmonic Nexus** (Default): 3D cymatic guitar strings and a particle attractor around an obsidian core beside the hero text.
-- **Ferrofluid Pickup**: Gloss-black magnetic fluid rising in six spike crowns over the pole pieces of a guitar pickup; the fluid stays black and is lit only by violet, cyan and bone reflections.
+- **The Unfinished** frames a marble portrait with fine concentric rings. The right edge dissolves into a violet and cyan mesh. Pointer movement shifts the boundary and a tap scatters the grains.
+- **The Butcher** frames Patrik’s hand-painted resin bust with a bronze dial. The right edge dissolves into copper wire and violet sparks. A click or tap sends a pulse through the sculpture.
+- **Obsidian Monolith** suspends four glass fragments above a pool of light. Pointer movement turns the facets, and a tap opens three luminous fractures.
+
+The Unfinished, The Butcher and Obsidian Monolith occupy the right column on desktop and a separate area above the heading below 1024px. Keep the particles inside the sculpture area. All three support a still pose and a static image fallback.
+
 - **Obsidian Shard**: One tall piece of black volcanic glass with sharp fracture faces, lit like a product photograph; a bone key light draws the highlights and violet and cyan lamps glint through its thin edges.
-- **Chladni Plate**: Sand settling into vibration figures on a plate; bone-white resting grains with cyan/violet accents.
-- **Ink in Water**: Violet, cyan and rose ink drops blooming and dissolving in still water.
 - **Contour Flow**: Dark river-valley survey drawn as hundreds of hair-thin elevation lines; deep teal hills, a luminous cyan river, sparse rose contours, slow downhill drift and a soft pulse along the valley.
-- **Alpine Landscape**: Sharp alpine survey with arête ridges, peaks, and cirque valleys.
 - **Readability & Text Protection**: A smoothly feathered darkening veil (`readabilityMask`) keeps the left-hand text column clear and legible.
 - **Scroll Alignment**: A `--section-calm` CSS property dynamically softens contrast and brightness as the visitor scrolls towards *Selected Work*.
 

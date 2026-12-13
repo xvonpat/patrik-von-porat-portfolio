@@ -29,7 +29,7 @@ The dates below record earlier approvals. The descriptions reflect the public si
 | **Gallery** (`/gallery`) | CMS-driven photo albums and build progress with static fallback. | 2026-10-11 |
 | **About** (`/about`) | Editorial hero with portrait, Core Facts, background and pull quote, image triptych, How I Work matrix, capabilities, closing. | 2026-10-20 |
 | **Contact** (`/contact`) | Email action, copyable address, LinkedIn, X, Instagram and signature. The X handle needs confirmation. | 2026-10-20 |
-| **Theme Selector** | Payload CMS SiteSettings Global + Admin Dashboard card for 1-click background theme selection (Harmonic Nexus, Ferrofluid Pickup, Obsidian Shard, Chladni Plate, Ink in Water, Contour Flow, Alpine Landscape). | 2026-11-17 |
+| **Theme Selector** | The local Appearance view and Site Settings offer Harmonic Nexus, The Unfinished, The Butcher, Obsidian Monolith, Obsidian Shard and Contour Flow. | 2026-12-13 |
 
 **Additional live case study.** [StatLab](https://www.vonporat.com/projects/statlab) is linked from Projects and included in the sitemap. No separate approval date was recorded.
 
@@ -39,7 +39,7 @@ The dates below record earlier approvals. The descriptions reflect the public si
 | --- | --- | --- |
 | **Blog Index** (`/blog`) | Redesigned editorial journal (`JOURNAL`, dynamic `LATEST NOTE`, category filters, text-led card fallbacks) is implemented and live. | Awaiting Patrik's final review and approval. |
 | **Liquid Glass** | The local working tree includes a toggle, migration file and effects for navigation, cards and buttons. | Verify migration and deployment status separately. The public check found no evidence of a release. |
-| **Background themes** | Production supplied Obsidian Shard on 2026-12-12. Harmonic Nexus remains the default. | Verify Obsidian Shard and Ferrofluid Pickup on mobile and less powerful GPUs. The Ferrofluid pointer interaction also needs review. |
+| **Background themes** | Harmonic Nexus is the default. The Unfinished remained selected after the Butcher migration on 2026-12-13. | Verify mobile performance of the six themes on less powerful GPUs. |
 
 ### 3. Remaining Final Work
 

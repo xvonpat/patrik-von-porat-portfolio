@@ -1,5 +1,8 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
+import { GlassLayer, OBSIDIAN_CTA_OPTICS, useLiquidGlass } from '@/components/liquid-glass';
 
 export default function CtaButton({
   href,
@@ -12,11 +15,23 @@ export default function CtaButton({
   ariaLabel,
   ...props
 }) {
+  const { enabled: liquidGlassEnabled } = useLiquidGlass();
   const isExternal = target === '_blank' || (href && (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('#')));
   const isSecondary = variant === 'secondary';
+  const glassHostAttr = liquidGlassEnabled ? '' : undefined;
 
   const content = (
     <>
+      {liquidGlassEnabled && (
+        <GlassLayer
+          material="clear"
+          tint={isSecondary ? 0.66 : 0.58}
+          blur={3}
+          pull={true}
+          optics={OBSIDIAN_CTA_OPTICS[isSecondary ? 'secondary' : 'primary']}
+        />
+      )}
+
       {/* Layer 1: Atmospheric Bloom */}
       <span className={`aurora-cta-bloom ${isSecondary ? 'aurora-cta-bloom--secondary' : ''}`} aria-hidden="true" />
 
@@ -44,6 +59,7 @@ export default function CtaButton({
         type={props.type || 'button'}
         onClick={onClick}
         aria-label={ariaLabel}
+        data-glass-host={glassHostAttr}
         className={baseClasses}
         {...props}
       >
@@ -60,6 +76,7 @@ export default function CtaButton({
         target={target}
         rel={rel || (target === '_blank' ? 'noopener noreferrer' : undefined)}
         aria-label={ariaLabel}
+        data-glass-host={glassHostAttr}
         className={baseClasses}
         {...props}
       >
@@ -73,6 +90,7 @@ export default function CtaButton({
       href={href}
       onClick={onClick}
       aria-label={ariaLabel}
+      data-glass-host={glassHostAttr}
       className={baseClasses}
       {...props}
     >

@@ -165,9 +165,9 @@ function DashboardCard({ children, dateRange, title, status = 'ready', updatedAt
       className={styles.card}
       role={status === 'error' ? 'alert' : undefined}
       style={{
-        background: '#0e0e12',
-        border: '1px solid rgba(56, 189, 248, 0.22)',
-        borderRadius: '10px',
+        background: 'var(--surface, #11121a)',
+        border: '1px solid var(--fine, #303142)',
+        borderRadius: '21px',
         marginBottom: 'var(--base, 1.5rem)',
         padding: 'calc(var(--base, 1rem) * 1.25)',
         boxShadow: '0 4px 20px rgba(0, 0, 0, 0.35)',

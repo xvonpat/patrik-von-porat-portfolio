@@ -27,15 +27,14 @@ import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93
 import { default as default_3cba3712a755e434e0e22fc0853ca230 } from '../../../../src/components/GalleryThumbnailCell.js'
 import { default as default_50fe867ad0483d5b859b2f9ee08117d9 } from '../../../../src/components/GalleryThumbnailField.js'
 import { default as default_f22f5d3e22a648d210465bdce46a03a8 } from '../../../../src/components/TitleWithLinkCell.js'
-import { BackgroundThemeDashboardCard as BackgroundThemeDashboardCard_70949a0f5dcb2c1e0f5b2f766916f96e } from '../../../../src/components/BackgroundThemeDashboardCard'
-import { VercelAnalyticsDashboard as VercelAnalyticsDashboard_19f65a3270e228b580f1a07775fb73a7 } from '../../../../src/components/VercelAnalyticsDashboard'
-import { LogoutButton as LogoutButton_b3d295ab4b1039e6e155cc89ff4f9f01 } from '../../../../src/components/LogoutButton'
-import { WorkbenchDashboardCard as WorkbenchDashboardCard_63c577506efa285dcccf2fd49b9a8ec3 } from '../../../../src/components/WorkbenchDashboardCard'
-import { SitemapDashboardCard as SitemapDashboardCard_1042a03420985194880b475fcd96c650 } from '../../../../src/components/SitemapDashboardCard'
-import { GalleryMetricsDashboardCard as GalleryMetricsDashboardCard_b0b15f7aeed3717876a5b0cb0e8e695b } from '../../../../src/components/GalleryMetricsDashboardCard'
+import { StudioActions as StudioActions_b5ac3e7174fb783f2a3fb840f4f95340 } from '../../../../src/components/studio/StudioNav'
+import { StudioTools as StudioTools_b5ac3e7174fb783f2a3fb840f4f95340 } from '../../../../src/components/studio/StudioNav'
 import { GoogleLoginButton as GoogleLoginButton_14c52b3cb0a4315d4a1f982df6bd4d2d } from '../../../../src/components/GoogleLoginButton'
-import { WorkbenchNavLink as WorkbenchNavLink_ddb71291b4f2a1f85a67adacfef9b598 } from '../../../../src/components/WorkbenchNavLink'
+import { StudioNav as StudioNav_b5ac3e7174fb783f2a3fb840f4f95340 } from '../../../../src/components/studio/StudioNav'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
+import { StudioDashboard as StudioDashboard_e0334aca59acc544d8d26092603f3b86 } from '../../../../src/components/studio/StudioDashboard'
+import { AppearanceView as AppearanceView_9c0b90658f9cd865357c8abfb51adb03 } from '../../../../src/components/studio/StudioViews'
+import { AnalyticsView as AnalyticsView_9c0b90658f9cd865357c8abfb51adb03 } from '../../../../src/components/studio/StudioViews'
 import { WorkbenchViewWrapper as WorkbenchViewWrapper_443ec717033def8ca2085b0c6ec8f422 } from '../../../../src/components/WorkbenchViewWrapper'
 import { SitemapViewWrapper as SitemapViewWrapper_81222db00bd06530bae7e34b4066783e } from '../../../../src/components/SitemapViewWrapper'
 import { GalleryMetricsViewWrapper as GalleryMetricsViewWrapper_c0a06dd68446e6c885e7040414f58725 } from '../../../../src/components/GalleryMetricsViewWrapper'
@@ -72,15 +71,14 @@ export const importMap = {
   "/src/components/GalleryThumbnailCell.js#default": default_3cba3712a755e434e0e22fc0853ca230,
   "/src/components/GalleryThumbnailField.js#default": default_50fe867ad0483d5b859b2f9ee08117d9,
   "/src/components/TitleWithLinkCell.js#default": default_f22f5d3e22a648d210465bdce46a03a8,
-  "/src/components/BackgroundThemeDashboardCard#BackgroundThemeDashboardCard": BackgroundThemeDashboardCard_70949a0f5dcb2c1e0f5b2f766916f96e,
-  "/src/components/VercelAnalyticsDashboard#VercelAnalyticsDashboard": VercelAnalyticsDashboard_19f65a3270e228b580f1a07775fb73a7,
-  "/src/components/LogoutButton#LogoutButton": LogoutButton_b3d295ab4b1039e6e155cc89ff4f9f01,
-  "/src/components/WorkbenchDashboardCard#WorkbenchDashboardCard": WorkbenchDashboardCard_63c577506efa285dcccf2fd49b9a8ec3,
-  "/src/components/SitemapDashboardCard#SitemapDashboardCard": SitemapDashboardCard_1042a03420985194880b475fcd96c650,
-  "/src/components/GalleryMetricsDashboardCard#GalleryMetricsDashboardCard": GalleryMetricsDashboardCard_b0b15f7aeed3717876a5b0cb0e8e695b,
+  "/src/components/studio/StudioNav#StudioActions": StudioActions_b5ac3e7174fb783f2a3fb840f4f95340,
+  "/src/components/studio/StudioNav#StudioTools": StudioTools_b5ac3e7174fb783f2a3fb840f4f95340,
   "/src/components/GoogleLoginButton#GoogleLoginButton": GoogleLoginButton_14c52b3cb0a4315d4a1f982df6bd4d2d,
-  "/src/components/WorkbenchNavLink#WorkbenchNavLink": WorkbenchNavLink_ddb71291b4f2a1f85a67adacfef9b598,
+  "/src/components/studio/StudioNav#StudioNav": StudioNav_b5ac3e7174fb783f2a3fb840f4f95340,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
+  "/src/components/studio/StudioDashboard#StudioDashboard": StudioDashboard_e0334aca59acc544d8d26092603f3b86,
+  "/src/components/studio/StudioViews#AppearanceView": AppearanceView_9c0b90658f9cd865357c8abfb51adb03,
+  "/src/components/studio/StudioViews#AnalyticsView": AnalyticsView_9c0b90658f9cd865357c8abfb51adb03,
   "/src/components/WorkbenchViewWrapper#WorkbenchViewWrapper": WorkbenchViewWrapper_443ec717033def8ca2085b0c6ec8f422,
   "/src/components/SitemapViewWrapper#SitemapViewWrapper": SitemapViewWrapper_81222db00bd06530bae7e34b4066783e,
   "/src/components/GalleryMetricsViewWrapper#GalleryMetricsViewWrapper": GalleryMetricsViewWrapper_c0a06dd68446e6c885e7040414f58725,

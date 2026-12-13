@@ -121,6 +121,8 @@ export default async function HomeTest() {
             </div>
           </div>
 
+          <div data-sculpture-slot className="hidden pointer-events-none" aria-hidden="true" />
+
           {/* Bottom rail: identity line and a quiet scroll cue */}
           <div className={`${styles.intro} flex items-end justify-between gap-6 border-t border-white/10 pb-8 pt-5`}>
             <p style={{ '--i': 5 }} className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-accent-purple sm:text-sm">

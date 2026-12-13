@@ -65,7 +65,7 @@ Before performing technical work, inspect the repository rather than relying on 
 - **`admin-links` collection**: Shortcut links shown in the admin.
 - **`media` collection**: Uploaded images and media records.
 - **`users` collection**: Authenticated administrative users.
-- **`site-settings` global**: Configurable site-wide settings including `homepageBackground` (`harmonic-nexus`, `ferrofluid-pickup`, `obsidian-shard`, `chladni-plate`, `ink-in-water`, `contour-flow`, `alpine-landscape`) with 1-click dashboard controls.
+- **`site-settings` global** controls the homepage sculpture through Appearance and the `homepageBackground` field. The available options and database requirements appear below.
 
 ### Repository-managed (Static code)
 - Homepage structure and copy (`src/app/(app)/page.js`)
@@ -104,7 +104,10 @@ Verified public routes:
 
 ## Private and administrative boundaries
 
-- `/admin`: private Payload CMS administration panel, with password or Google sign-in (`GoogleLoginButton`). The admin dashboard also hosts the background theme card, the Vercel analytics dashboard and the Workbench drafting tool.
+- `/admin`: private Payload CMS administration panel, with password or Google sign-in (`GoogleLoginButton`). The local Studio overview shows recent posts, gallery images and albums. It reads five records per visible collection with Payload access checks and links to the current theme. The sidebar retains Payload’s collection groups, account and logout controls. Use Ctrl+K or Cmd+K outside text editors to find pages and creation actions.
+- `/admin/appearance` manages homepage previews, theme selection and the public Liquid Glass setting. Admin shortcut glass uses its own reduced-motion-aware provider.
+- `/admin/analytics` loads Vercel analytics on demand. Gallery metrics, the sitemap and the Workbench remain at `/admin/gallery-metrics`, `/admin/sitemap` and `/admin/workbench`.
+- All five custom views use `src/components/studio/StudioTemplate.js`. It redirects guests to the login page and checks Payload admin permission before rendering any view content. Keep data loading inside the protected component tree.
 - `/api/preview`, `/api/exit-preview`: Next.js draft mode for previewing unpublished posts.
 - `/api/oauth/google` (+ `/callback`): Google OAuth sign-in for the admin.
 - `/api/workbench/*` (`config`, `generate`, `suggest`, `save-draft`): admin-only AI drafting of blog posts via the OpenAI API; drafts are saved unpublished.
@@ -136,16 +139,18 @@ The `site-settings` Global (`src/globals/SiteSettings.ts`) controls site-wide ru
 
 | Field | Type | Options / Purpose |
 | --- | --- | --- |
-| `homepageBackground` | Select | `harmonic-nexus` (Default), `ferrofluid-pickup`, `obsidian-shard`, `chladni-plate`, `ink-in-water`, `contour-flow`, `alpine-landscape`. Governs the active WebGL background sculpture. |
+| `homepageBackground` | Select | `harmonic-nexus` (default), `the-unfinished`, `the-butcher`, `obsidian-monolith`, `obsidian-shard`, `contour-flow`. |
 
-- An interactive admin dashboard card (`src/components/BackgroundThemeDashboardCard.js`) is mounted in the Payload Admin Dashboard, enabling 1-click theme switching with preview thumbnails without requiring a code deployment or rebuild.
-- The homepage query (`src/app/(app)/page.js`) fetches the active theme via the Payload Local API with a 60-second revalidation window (`revalidate = 60`), with query-parameter overrides supported for immediate testing (`?theme=nexus`, `?theme=ferrofluid`, `?theme=obsidian`, `?theme=chladni`, `?theme=ink`, `?theme=flow`, `?theme=alpine`).
+- The Appearance view (`src/components/BackgroundThemeDashboardCard.js`) lets editors preview a theme in a new tab or save it as the active theme.
+- The homepage query (`src/app/(app)/page.js`) fetches the active theme via the Payload Local API with a 60-second revalidation window (`revalidate = 60`), with query-parameter overrides supported for immediate testing (`?theme=nexus`, `?theme=unfinished`, `?theme=butcher`, `?theme=monolith`, `?theme=obsidian`, `?theme=flow`).
 
-On 2026-12-12 the public homepage passed `obsidian-shard` to `DigitalSculpture`. The initial `data-theme` reflects the component's `harmonic-nexus` loading state. The client resolves the query override or the supplied theme on mount. A saved selection can differ from the default.
+On 2026-12-12 the public homepage passed `obsidian-shard` to `DigitalSculpture`. The local component initializes `data-theme` from the supplied theme and resolves any query override on mount.
+
+On 2026-12-13 the connected database received `20261213_001000_add_sculpture_themes` and `20261213_003000_retire_homepage_themes`. The latter changes only retired selections to Harmonic Nexus. PostgreSQL retains legacy enum labels so older deployments can read them. The same day, `20261213_005000_add_the_butcher` added only the `the-butcher` enum value. The saved selection remained `the-unfinished`. Payload and the Appearance view offer the six options above. Old preview links fall back to Harmonic Nexus.
 
 ### Local Liquid Glass work
 
-The 2026-12-12 working tree includes `site-settings.enableLiquidGlass` (default `false`), the dashboard toggle, `LiquidGlassProvider` and optional WebGL2 rendering for navigation, cards and buttons. This setting is independent of `homepageBackground`. A migration file named `20261210_223500_add_enable_liquid_glass.ts` exists locally. The public check found no Liquid Glass markers in page HTML or the homepage's linked scripts and styles. Migration execution and production deployment remain unverified.
+The 2026-12-12 working tree includes `site-settings.enableLiquidGlass` (default `false`), the Appearance toggle, `LiquidGlassProvider` and optional WebGL2 rendering for navigation, cards and buttons. This setting is independent of `homepageBackground`. A migration file named `20261210_223500_add_enable_liquid_glass.ts` exists locally. The public check found no Liquid Glass markers in page HTML or the homepage's linked scripts and styles. Migration execution and production deployment remain unverified.
 
 ### Blog query behavior
 - `/blog` requests up to 100 published posts ordered by descending `publishedDate` and up to 100 categories ordered by `createdAt`. Home requests the three latest published posts.
@@ -175,13 +180,13 @@ The page requests up to 100 published categories, 100 published albums and 500 p
 The hero section background runs a custom Three.js WebGL rendering engine (`src/components/digital-sculpture/`):
 
 - **Theme Registry (`settings.js`)**:
+  - `the-unfinished` uses the CC0 [Marble Bust 01](../../public/sculptures/CREDITS.md) mesh with a moving transition from stone to wireframe and particles (`exhibits/marble.js`).
+  - `the-butcher` projects the gallery photograph of the hand-painted bust onto a simplified version of the supplied STL. The surface and wireframe share vertices with the sparks. See [mesh format and source](../../public/sculptures/CREDITS.md) and `exhibits/butcherMesh.js` for decoding.
+  - `obsidian-monolith` uses four faceted solids around a violet core. A tap separates the pieces and reveals the core (`exhibits/monolith.js`). The existing `?theme=obsidian` shortcut still selects Obsidian Shard.
   - `harmonic-nexus` (Default): 3D cymatic guitar strings and a particle attractor around an obsidian core (`harmonic-nexus/scene.js`).
-  - `ferrofluid-pickup`: Gloss-black magnetic fluid over the six pole pieces of a guitar pickup. The surface is a height field evaluated in the vertex shader (a mound per pole plus a hexagonal crown of spikes centred on each magnet); normals are derived per pixel from the same function and the fluid is shaded purely by reflected softboxes. The pointer acts as a seventh magnet (`ferrofluid/scene.js`). Mobile layout and performance are not yet verified.
   - `obsidian-shard`: One piece of volcanic glass ray traced per pixel in a full-screen fragment shader (a convex solid cut by sixteen fracture planes, with refraction, one internal bounce and absorption). The pointer carries the key light and turns the piece slightly (`obsidian/scene.js`). Mobile layout and performance are not yet verified.
-  - `chladni-plate`: Sand on a vibrating plate settling into nodal-line figures, one tone at a time; CPU simulation drawn as three.js points (`chladni/scene.js`).
-  - `ink-in-water`: GPU stable-fluids simulation with ink drops blooming in still water; needs half-float render targets, otherwise the background hides itself (`ink/scene.js`).
   - `contour-flow`: River-valley survey. Terrain is evaluated in the vertex shader (meandering channel + rolling fbm hills) and contour lines are drawn per pixel from the interpolated height with `fwidth` anti-aliasing, so they stay hair-thin at any density (`contour/scene.js`). Lines drift slowly downhill and a pulse travels along the valley.
-  - `alpine-landscape`: sharp high-alpine survey with arête ridges, jagged peaks, and cirque valleys; uses the original marching-squares geometry renderer (`scene.js`, `geometry.js`, `materials.js`).
+- **Hero placement** for the three local sculptures uses a dedicated `data-sculpture-slot` on both `/` and `/home-test`. The shared renderer in `exhibits/stage.js` limits animation to 45 fps on desktop and 24 fps on small or touch screens. Reduced motion freezes the scene. WebGL failure displays the matching local WebP from `public/sculptures/`.
 - **Dynamic Idle Loading**: each theme's scene module is imported via `requestIdleCallback` (timeout fallback) so page text and navigation are never blocked.
 - **Shaders & Blending**: custom GLSL `ShaderMaterial`s per theme, mostly additive blending; angles are computed per fragment rather than interpolated (see D-031 notes on the harmonic-nexus seam fix).
 - **Readability & Scroll Transition**: A smoothly feathered darkening veil (`readabilityMask`) protects left-hand reading typography; a `--section-calm` CSS variable dynamically fades sculpture contrast and brightness as the visitor scrolls towards *Selected Work*.

@@ -31,6 +31,29 @@
   min-height: calc(100svh - 5.6rem);
 }
 
+@media (min-width: 1024px) {
+  .sculpture[data-exhibit] + .page .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: 1fr auto;
+    column-gap: 1.5rem;
+  }
+
+  .sculpture[data-exhibit] + .page .hero > .intro:first-child {
+    max-width: none;
+  }
+
+  .sculpture[data-exhibit] + .page .hero > .intro:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1023px) {
+  .sculpture[data-exhibit] + .page .hero {
+    padding-top: 2rem;
+  }
+}
+
 .scrollCue {
   width: 1px;
   height: 3rem;

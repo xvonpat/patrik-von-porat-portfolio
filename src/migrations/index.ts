@@ -49,6 +49,10 @@ import * as migration_20261115_012500_add_eyes_teeth_leatherface_image from './2
 import * as migration_20261116_120000_add_ferrofluid_pickup from './20261116_120000_add_ferrofluid_pickup';
 import * as migration_20261117_120000_add_obsidian_shard from './20261117_120000_add_obsidian_shard';
 import * as migration_20261122_222000_add_diorama_and_closeup_leatherface_images from './20261122_222000_add_diorama_and_closeup_leatherface_images';
+import * as migration_20261210_223500_add_enable_liquid_glass from './20261210_223500_add_enable_liquid_glass';
+import * as migration_20261213_001000_add_sculpture_themes from './20261213_001000_add_sculpture_themes';
+import * as migration_20261213_003000_retire_homepage_themes from './20261213_003000_retire_homepage_themes';
+import * as migration_20261213_005000_add_the_butcher from './20261213_005000_add_the_butcher';
 
 export const migrations = [
   {
@@ -305,5 +309,25 @@ export const migrations = [
     up: migration_20261122_222000_add_diorama_and_closeup_leatherface_images.up,
     down: migration_20261122_222000_add_diorama_and_closeup_leatherface_images.down,
     name: '20261122_222000_add_diorama_and_closeup_leatherface_images',
+  },
+  {
+    up: migration_20261210_223500_add_enable_liquid_glass.up,
+    down: migration_20261210_223500_add_enable_liquid_glass.down,
+    name: '20261210_223500_add_enable_liquid_glass',
+  },
+  {
+    up: migration_20261213_001000_add_sculpture_themes.up,
+    down: migration_20261213_001000_add_sculpture_themes.down,
+    name: '20261213_001000_add_sculpture_themes',
+  },
+  {
+    up: migration_20261213_003000_retire_homepage_themes.up,
+    down: migration_20261213_003000_retire_homepage_themes.down,
+    name: '20261213_003000_retire_homepage_themes',
+  },
+  {
+    up: migration_20261213_005000_add_the_butcher.up,
+    down: migration_20261213_005000_add_the_butcher.down,
+    name: '20261213_005000_add_the_butcher',
   },
 ];

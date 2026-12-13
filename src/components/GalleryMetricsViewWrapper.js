@@ -1,6 +1,4 @@
-import React from 'react';
-import { DefaultTemplate } from '@payloadcms/next/templates';
-import { SetStepNav } from '@payloadcms/ui';
+import { StudioTemplate } from './studio/StudioTemplate';
 import manifest from '../data/gallery-file-manifest.json';
 import { GalleryMetricsView } from './GalleryMetricsView.js';
 
@@ -11,11 +9,12 @@ const formatOf = (name) => {
   return ext && ext !== name ? ext.toUpperCase().replace('JPEG', 'JPG') : 'UNKNOWN';
 };
 
-async function buildMetricsData(payload) {
+async function buildMetricsData(req) {
+  const { payload } = req;
   const [imagesRes, albumsRes, categoriesRes] = await Promise.all([
-    payload.find({ collection: 'gallery-images', limit: 2000, depth: 1, pagination: false }),
-    payload.find({ collection: 'gallery-albums', limit: 500, depth: 0, pagination: false }),
-    payload.find({ collection: 'gallery-categories', limit: 500, depth: 0, pagination: false }),
+    payload.find({ req, overrideAccess: false, collection: 'gallery-images', limit: 2000, depth: 1, pagination: false }),
+    payload.find({ req, overrideAccess: false, collection: 'gallery-albums', limit: 500, depth: 0, pagination: false }),
+    payload.find({ req, overrideAccess: false, collection: 'gallery-categories', limit: 500, depth: 0, pagination: false }),
   ]);
 
   const albums = new Map((albumsRes.docs || []).map((a) => [String(a.id), a]));
@@ -62,55 +61,21 @@ async function buildMetricsData(payload) {
   return { rows, generatedAt: manifest.generatedAt || null };
 }
 
-export async function GalleryMetricsViewWrapper(props) {
-  const { initPageResult, params, searchParams, payload, i18n } = props || {};
-  const req = initPageResult?.req;
-  const resolvedPayload = payload || req?.payload;
-  const resolvedI18n = i18n || req?.i18n;
-  const user = req?.user;
-
-  const rawVisibleEntities = initPageResult?.visibleEntities;
-  const visibleEntities = {
-    collections: rawVisibleEntities?.collections || {},
-    globals: rawVisibleEntities?.globals || {},
-  };
-
-  let content;
-  if (!user) {
-    content = <p style={{ padding: '2rem', color: '#94a3b8' }}>Please log in to view gallery metrics.</p>;
-  } else {
-    let data = null;
-    let loadError = null;
-    try {
-      data = await buildMetricsData(resolvedPayload);
-    } catch (error) {
-      loadError = String(error?.message || error);
-    }
-    content = data ? (
-      <GalleryMetricsView rows={data.rows} generatedAt={data.generatedAt} />
-    ) : (
-      <p style={{ padding: '2rem', color: '#fca5a5' }}>Could not load gallery metrics: {loadError}</p>
-    );
+async function MetricsContent({ req }) {
+  let data;
+  try {
+    data = await buildMetricsData(req);
+  } catch {
+    return <p role="alert">Could not load gallery metrics. Please reload this page.</p>;
   }
+  return <GalleryMetricsView rows={data.rows} generatedAt={data.generatedAt} />;
+}
 
-  if (!resolvedPayload) return content;
-
+export function GalleryMetricsViewWrapper(props) {
   return (
-    <DefaultTemplate
-      i18n={resolvedI18n}
-      locale={initPageResult?.locale}
-      params={params}
-      payload={resolvedPayload}
-      permissions={initPageResult?.permissions}
-      req={req}
-      searchParams={searchParams}
-      user={user}
-      visibleEntities={visibleEntities}
-      viewType="custom"
-    >
-      <SetStepNav nav={[{ label: 'Gallery Storage Metrics' }]} />
-      {content}
-    </DefaultTemplate>
+    <StudioTemplate {...props} title="Gallery metrics" path="gallery-metrics">
+      <MetricsContent req={props.initPageResult.req} />
+    </StudioTemplate>
   );
 }
 

@@ -3,10 +3,12 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { GlassLayer, OBSIDIAN_NAV_OPTICS, useLiquidGlass } from '@/components/liquid-glass';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const { enabled: liquidGlassEnabled } = useLiquidGlass();
 
   const navLinks = [
     { name: 'Home', href: '/' },
@@ -213,8 +215,20 @@ export default function Navbar() {
           <div 
             ref={navContainerRef}
             onMouseLeave={handleMouseLeave}
-            className="relative hidden md:flex items-center space-x-1 p-1.5 isolate overflow-visible"
+            data-glass-host={liquidGlassEnabled ? '' : undefined}
+            className={`relative hidden md:flex items-center space-x-1 p-1.5 isolate overflow-visible ${liquidGlassEnabled ? 'rounded-full px-2.5' : ''}`}
           >
+            {liquidGlassEnabled && (
+              <GlassLayer
+                material="clear"
+                tint={0.72}
+                blur={4}
+                swell={false}
+                live={true}
+                optics={OBSIDIAN_NAV_OPTICS}
+              />
+            )}
+
             {/* Shared indicator: thin aurora underline that glides to the hovered or current item */}
             <div
               ref={auroraRef}

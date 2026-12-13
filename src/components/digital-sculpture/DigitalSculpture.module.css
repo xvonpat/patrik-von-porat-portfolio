@@ -47,26 +47,12 @@
     radial-gradient(ellipse 42% 40% at 76% 54%, rgba(244, 63, 94, 0.075) 0%, rgba(168, 85, 247, 0.03) 50%, transparent 75%);
 }
 
-/* Chladni: a faint lamp over the plate, cool upper left and violet lower right. */
-.sculptureBackground[data-theme="chladni-plate"] .haze {
-  background:
-    radial-gradient(circle at 73% 46%, rgba(239, 230, 216, 0.035) 0%, transparent 34%),
-    radial-gradient(ellipse 30% 36% at 68% 40%, rgba(0, 240, 255, 0.045) 0%, transparent 72%),
-    radial-gradient(ellipse 30% 36% at 78% 54%, rgba(168, 85, 247, 0.05) 0%, transparent 72%);
-}
-
-/* Ink in Water lights itself: any haze would read as murky water. */
-.sculptureBackground[data-theme="ink-in-water"] .haze,
-.sculptureBackground[data-theme="obsidian-shard"] .haze,
-.sculptureBackground[data-theme="ferrofluid-pickup"] .haze {
+.sculptureBackground[data-theme="obsidian-shard"] .haze {
   display: none;
 }
 
 /* Right-hand focal themes: keep the text column dark and let the right side breathe. */
 .sculptureBackground[data-theme="obsidian-shard"] .readabilityMask,
-.sculptureBackground[data-theme="ferrofluid-pickup"] .readabilityMask,
-.sculptureBackground[data-theme="chladni-plate"] .readabilityMask,
-.sculptureBackground[data-theme="ink-in-water"] .readabilityMask,
 .sculptureBackground[data-theme="contour-flow"] .readabilityMask {
   background:
     linear-gradient(90deg, #040609 0%, rgba(4, 6, 9, 0.9) 30%, rgba(4, 6, 9, 0.35) 48%, transparent 59%),
@@ -155,11 +141,63 @@
   display: none;
 }
 
+/* The portrait and monolith use the hero's own grid cell, including on mobile. */
+.sculptureBackground[data-exhibit] .readabilityMask,
+.sculptureBackground[data-exhibit] .haze {
+  display: none;
+}
+
+.sculptureBackground[data-exhibit] + div :global([data-sculpture-slot]) {
+  display: grid;
+  position: relative;
+  align-self: stretch;
+  place-items: center;
+  isolation: isolate;
+}
+
+.sculptureBackground[data-exhibit] + div :global([data-sculpture-slot]) canvas {
+  position: absolute;
+  max-width: none;
+  opacity: 0;
+  transition: opacity 650ms ease-out;
+}
+
+.sculptureBackground[data-exhibit][data-status="ready"] + div :global([data-sculpture-slot]) canvas {
+  opacity: 1;
+}
+
+.sculptureBackground[data-exhibit][data-status="failed"] + div :global([data-sculpture-slot]) {
+  background: center / contain no-repeat var(--poster);
+}
+
+.sculptureBackground[data-theme="the-unfinished"] + div :global([data-sculpture-slot]) {
+  --poster: url('/sculptures/the-unfinished.webp');
+}
+
+.sculptureBackground[data-theme="the-butcher"] + div :global([data-sculpture-slot]) {
+  --poster: url('/sculptures/the-butcher.webp');
+}
+
+.sculptureBackground[data-theme="obsidian-monolith"] + div :global([data-sculpture-slot]) {
+  --poster: url('/sculptures/obsidian-monolith.webp');
+}
+
+@media (max-width: 1023px) {
+  .sculptureBackground[data-exhibit] + div :global([data-sculpture-slot]) {
+    order: -1;
+    min-height: 0;
+    height: clamp(185px, 31svh, 340px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sculptureBackground[data-exhibit] + div :global([data-sculpture-slot]) canvas {
+    transition: none;
+  }
+}
+
 @media (max-width: 1023px) {
   .sculptureBackground[data-theme="obsidian-shard"] .readabilityMask,
-  .sculptureBackground[data-theme="ferrofluid-pickup"] .readabilityMask,
-  .sculptureBackground[data-theme="chladni-plate"] .readabilityMask,
-  .sculptureBackground[data-theme="ink-in-water"] .readabilityMask,
   .sculptureBackground[data-theme="contour-flow"] .readabilityMask {
     background:
       linear-gradient(90deg, rgba(4, 6, 9, 0.9), rgba(4, 6, 9, 0.63) 60%, rgba(4, 6, 9, 0.35)),

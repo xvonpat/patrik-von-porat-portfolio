@@ -1009,3 +1009,9 @@ button:not(.aurora-cta-btn):not(.email-cta-btn)[class*="rounded-full"][class*="b
     filter: grayscale(0);
   }
 }
+
+/* Liquid Glass (Obsidian Noir) integration */
+[data-liquid-glass="on"] .aurora-cta-btn[data-glass-ready] > .aurora-cta-surface {
+  background: transparent;
+  border-color: transparent;
+}

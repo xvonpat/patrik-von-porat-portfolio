@@ -226,7 +226,7 @@ export default async function Home() {
           </div>
 
           {/* Open negative space on desktop framing the 3D sculpture's detailed core */}
-          <div className="hidden lg:block min-h-[460px] pointer-events-none" aria-hidden="true" />
+          <div data-sculpture-slot className="hidden lg:block min-h-[460px] pointer-events-none" aria-hidden="true" />
         </section>
 
       {/* 2. SELECTED WORK SECTION (Presented early for first-time visitors) */}

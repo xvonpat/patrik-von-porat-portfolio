@@ -68,7 +68,7 @@ The public site was checked on 2026-12-12. Approval dates and outstanding issues
 
 - **Blog** is the primary CMS-driven public section (`posts` and `categories` collections).
 - **Gallery** is CMS-driven (`gallery-images`, `gallery-albums`, `gallery-categories`) with static fallback data in the repository.
-- **Site Settings** (`site-settings`) offers seven homepage themes. The default is Harmonic Nexus. On 2026-12-12 the homepage supplied Obsidian Shard. The [technical reference](./docs/ai/TECHNICAL_SYSTEM.md) lists all options and distinguishes the local Liquid Glass work.
+- **Site Settings** offers six homepage themes in the working tree. Harmonic Nexus is the default. The Unfinished was selected when The Butcher was added to the connected database on 2026-12-13. See the [technical reference](./docs/ai/TECHNICAL_SYSTEM.md) for all six options and preview links.
 - **Home, Music, Art, Projects, About, and Contact** remain repository-managed by default.
 - New Payload collections or broader CMS migrations require an observed maintenance need and explicit approval.
 - Draft and private content must never be exposed publicly.

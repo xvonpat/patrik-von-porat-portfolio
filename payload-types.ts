@@ -207,7 +207,7 @@ export interface Post {
      */
     ogImage?: (number | null) | Media;
     /**
-     * Canonical URL defaults to the public blog URL (https://vonporat.com/blog/[slug]) if left empty.
+     * Leave blank to use the post URL. It follows slug changes automatically. A custom destination stays in place.
      */
     canonicalUrl?: string | null;
   };
@@ -764,12 +764,15 @@ export interface SiteSetting {
    */
   homepageBackground:
     | 'harmonic-nexus'
-    | 'ferrofluid-pickup'
+    | 'the-unfinished'
+    | 'the-butcher'
+    | 'obsidian-monolith'
     | 'obsidian-shard'
-    | 'chladni-plate'
-    | 'ink-in-water'
-    | 'contour-flow'
-    | 'alpine-landscape';
+    | 'contour-flow';
+  /**
+   * Activate WebGL2 refracting Liquid Glass surfaces in Obsidian Noir styling across cards, navigation, and buttons. Disable to use the standard smoked-glass CSS styling.
+   */
+  enableLiquidGlass?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -779,6 +782,7 @@ export interface SiteSetting {
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
   homepageBackground?: T;
+  enableLiquidGlass?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

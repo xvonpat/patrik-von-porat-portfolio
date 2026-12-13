@@ -1,28 +1,49 @@
-import { Unbounded, Manrope, DM_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "../globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GlowEffect from "@/components/GlowEffect";
+import { LiquidGlassProvider } from "@/components/liquid-glass";
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import Script from 'next/script';
+import { getPayload } from 'payload';
+import configPromise from '../../../payload.config.ts';
 
-const unbounded = Unbounded({
+const unbounded = localFont({
+  src: "../../fonts/unbounded-latin-wght-normal.woff2",
   variable: "--font-unbounded",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "200 900",
+  display: "swap",
 });
 
-const manrope = Manrope({
+const manrope = localFont({
+  src: "../../fonts/manrope-latin-wght-normal.woff2",
   variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "200 800",
+  display: "swap",
 });
 
-const dmMono = DM_Mono({
+const dmMono = localFont({
+  src: [
+    {
+      path: "../../fonts/dm-mono-latin-300-normal.woff2",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/dm-mono-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/dm-mono-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
   variable: "--font-dm-mono",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  display: "swap",
 });
 
 export const metadata = {
@@ -65,7 +86,18 @@ export const viewport = {
   themeColor: '#0b0c10',
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  let enableLiquidGlass = false;
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const siteSettings = await payload
+      .findGlobal({ slug: 'site-settings' })
+      .catch(() => null);
+    enableLiquidGlass = Boolean(siteSettings?.enableLiquidGlass);
+  } catch {
+    enableLiquidGlass = false;
+  }
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -104,6 +136,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="min-h-full flex flex-col bg-obsidian-950 font-sans text-zinc-200">
+        <LiquidGlassProvider enabled={enableLiquidGlass}>
         {/* Skip-to-content accessibility link */}
         <a 
           href="#main-content" 
@@ -125,6 +158,7 @@ export default function RootLayout({ children }) {
         
         {/* Shared Footer */}
         <Footer />
+        </LiquidGlassProvider>
         <Analytics />
         <SpeedInsights />
         

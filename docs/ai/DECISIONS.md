@@ -566,3 +566,29 @@ The theme shows one tall piece of black volcanic glass beside the hero text, tur
 The additive enum migration `20261117_120000_add_obsidian_shard` was applied at the user's request to make the theme selectable.
 
 Open points: the mobile layout and performance on weaker GPUs have not been verified, and the conchoidal ripples on the fracture faces are barely visible.
+
+---
+
+## D-039 The Unfinished and Obsidian Monolith
+
+On 2026-12-13 two local homepage themes joined the existing seven. The Unfinished (`the-unfinished`) combines a CC0 marble scan with a moving wireframe boundary. Obsidian Monolith (`obsidian-monolith`) separates four pieces of volcanic glass on tap. Both use a shared Three.js stage in the hero grid so the subject stays clear of the text on small screens.
+
+Use `/?theme=unfinished` and `/?theme=monolith` for temporary previews. The existing `?theme=obsidian` shortcut still selects Obsidian Shard. Harmonic Nexus remains the default. The additive migration `20261213_001000_add_sculpture_themes` enables saving these values in Payload. The migration ran on the connected database on 2026-12-13 without changing the saved selection.
+
+---
+
+## D-040 Retire four homepage themes
+
+On 2026-12-13 the owner retired Topographic Peaks (Alpine Landscape), Ink in Water, Chladni Plate and Ferrofluid Pickup. The local site removes their renderers, preview aliases and CMS options. The owner chose Harmonic Nexus to replace Ferrofluid Pickup. Migration `20261213_003000_retire_homepage_themes` updated the connected database without changing the separate Liquid Glass setting. Old enum labels remain compatible with earlier deployments.
+
+---
+
+## D-041 Studio navigation and dashboard
+
+On 2026-12-13 the local Payload dashboard was reorganized around recent editorial and gallery work. Appearance and analytics have their own views. Payload still controls collection visibility, access checks and the navigation drawer. The three overview shortcuts use Liquid Glass with a CSS fallback. This does not depend on the public Liquid Glass setting. No database changes are required.
+
+---
+
+## D-042 The Butcher
+
+On 2026-12-13 the owner supplied the print model for a new homepage sculpture. The site serves a reduced mesh and uses the existing front photograph of the painted bust. Keep the original STL outside the repository. Preview locally with `/?theme=butcher`. The owner approved `20261213_005000_add_the_butcher` alone. It ran on the connected database and left The Unfinished selected.

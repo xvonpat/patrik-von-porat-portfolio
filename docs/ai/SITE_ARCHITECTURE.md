@@ -75,6 +75,8 @@ Projects and Gallery are approved and active in public navigation.
 | `/about` | Public | Approved & locked | Static composition | Connect music, visual craft, technology, and systems into one personal narrative. |
 | `/contact` | Public | Approved & locked | Static composition | Provide an email action, a copyable address and links to LinkedIn, X and Instagram. |
 | `/admin` | Private | Operational | Payload CMS | Authenticate editors (password or Google sign-in) and manage collections, site settings, the Workbench drafting tool and the analytics dashboard. |
+| `/admin/appearance` | Private | Local | Payload CMS | Preview themes and change public appearance settings. |
+| `/admin/analytics` | Private | Local | Payload CMS | Review Vercel traffic and top pages. |
 | `/api/*` | Private | Operational | Route handlers | Draft preview (`/api/preview`, `/api/exit-preview`), Google OAuth (`/api/oauth/google`), Workbench AI drafting (`/api/workbench/*`). Disallowed in `robots`. |
 
 ## Homepage architecture

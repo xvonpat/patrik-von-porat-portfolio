@@ -23,7 +23,21 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     components: {
+      actions: ['/src/components/studio/StudioNav#StudioActions'],
       views: {
+        dashboard: {
+          Component: '/src/components/studio/StudioDashboard#StudioDashboard',
+        },
+        appearance: {
+          Component: '/src/components/studio/StudioViews#AppearanceView',
+          path: '/appearance',
+          meta: { title: 'Appearance | vonporat.com' },
+        },
+        analytics: {
+          Component: '/src/components/studio/StudioViews#AnalyticsView',
+          path: '/analytics',
+          meta: { title: 'Analytics | vonporat.com' },
+        },
         workbench: {
           Component: '/src/components/WorkbenchViewWrapper#WorkbenchViewWrapper',
           path: '/workbench',
@@ -46,23 +60,14 @@ export default buildConfig({
           },
         },
       },
-      beforeDashboard: [
-        '/src/components/WorkbenchDashboardCard#WorkbenchDashboardCard',
-        '/src/components/SitemapDashboardCard#SitemapDashboardCard',
-        '/src/components/GalleryMetricsDashboardCard#GalleryMetricsDashboardCard',
-      ],
-      afterDashboard: [
-        '/src/components/BackgroundThemeDashboardCard#BackgroundThemeDashboardCard',
-        '/src/components/VercelAnalyticsDashboard#VercelAnalyticsDashboard',
-      ],
       beforeLogin: [
         '/src/components/GoogleLoginButton#GoogleLoginButton',
       ],
       beforeNavLinks: [
-        '/src/components/WorkbenchNavLink#WorkbenchNavLink',
+        '/src/components/studio/StudioNav#StudioNav',
       ],
       afterNavLinks: [
-        '/src/components/LogoutButton#LogoutButton',
+        '/src/components/studio/StudioNav#StudioTools',
       ],
     },
   },
